@@ -376,7 +376,7 @@ function metal(){
  const loc=gl.getAttribLocation(program,name);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(loc)}
  gl.uniform3fv(gl.getUniformLocation(program,'tint'),[[1,.99,.97],[1,.81,.56],[.74,.94,1]][variant])
  function draw(x,y){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(gl.getUniformLocation(program,'angles'),x,y);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3)}
- draw(-.28,.19);canvas.onpointermove=e=>{if(!calm)draw((e.offsetX/canvas.clientWidth-.5)*2.5,e.offsetY/canvas.clientHeight-.5)}
+ draw(-.28,.19);canvas.onpointermove=e=>{if(!calm)draw((e.offsetX/canvas.clientWidth-.5)*2.5,.5-e.offsetY/canvas.clientHeight)}
  canvas.onpointerleave=()=>draw(-.28,.19);canvas.onwebglcontextlost=fallback
 }
 const observer=new IntersectionObserver(events=>{if(events.some(e=>e.isIntersecting)){observer.disconnect();metal()}},{rootMargin:'350px'});observer.observe($('.close canvas'));const hideIntro=()=>{$('.intro').inert=!calm&&!small.matches&&$('.opening').getBoundingClientRect().top<-.45*innerHeight;$('.floaters button:last-child').inert=small.matches||calm||scrollY<100}
