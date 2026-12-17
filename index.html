@@ -176,7 +176,220 @@ body:not(.calm) .reel{animation-duration:.16s}
 .close a.cta{display:inline-block;margin:8px}
 @media(max-width:780px){.receiver{margin-top:0}.handset{width:min(88%,290px);padding:10px 12px 16px}.strip{margin:14px 0}.strip img{height:64px}.incoming img:first-child{height:107px}.incoming img{height:72px}.sender span{display:none}.inbox div{font-size:13px}.swatches button{font-size:12px}.live{padding-block:46px}.close a.cta{align-self:center}}
 .tariffs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tariffs button{text-align:left;padding:clamp(11px,1.35vw,22px);background:#101113;border:1px solid #ffffff25;border-radius:16px;font-size:clamp(12px,1vw,16px)}.tariffs strong{display:block;font-size:clamp(32px,3vw,56px);letter-spacing:-.05em;margin:8px 0}.tariffs [aria-pressed=true]{border-color:#e8c89c;color:#ffe9ca;background:#352d25}#terms{margin:16px 0 24px}.plans a{overflow-wrap:anywhere;text-decoration:underline} 
-@media(max-width:1100px){header nav a:first-child{display:none}}</style><body class="v0" id="top"><a class="skip" href="#choice">Skip to sample decision</a><main><section class="opening"><div class="frame"><header><a class="brand" href="#top"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>Alvermo</a><nav><a href="#choice">Lighting demo</a><a href="#build">Stories</a><a href="#workshop">Workshop</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav><div class="tools"><button id="motion" aria-label="Toggle motion">Motion on</button><button class="line" onclick="launch(0)">Try demo</button></div></header><div class="intro"><h1>Make the wait<br>part of the<br><em>experience.</em></h1><p>Give trailer buyers one private link for updates, questions and upgrades. Spend less time chasing messages on the workshop floor.</p><button class="cta" onclick="launch(0)">Try the interactive demo</button><button class="link" onclick="document.getElementById('plans').scrollIntoView()">View pricing</button></div><div class="scene" id="demo"><div class="floaters"><button onclick="launch(2)">Can we dim the lights?</button><button onclick="launch(3)"><span>Ambient lighting</span> &nbsp; +£640</button><button onclick="launch(0)">New update from Atlas Workshop</button></div><button class="shot" aria-label="View wiring"><img alt=""></button><button class="shot second" aria-label="View first trip"><img alt=""></button><div class="device"><div class="rim"></div><div class="screen"><div class="status row">9:41<i class="island"></i><span>5G ▰</span></div><div class="view"></div><div class="dock"></div></div></div></div><div class="base"><a href="#build">Explore the project story</a></div></div></section>
+@media(max-width:1100px){header nav a:first-child{display:none}}
+/* === Polished iOS Phone Demo, Liquid Glass Stories & Zero-Scrollbar Dialog === */
+dialog{background:linear-gradient(180deg,#161921,#0d0f14);color:#f5f7fb;max-height:94dvh;max-width:calc(100vw - 24px);width:404px;border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:12px 16px 14px;box-shadow:0 32px 96px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.1);overscroll-behavior:contain;overflow:hidden;scrollbar-width:none;-ms-overflow-style:none}
+dialog::-webkit-scrollbar{display:none}
+dialog[open]{display:flex;flex-direction:column;gap:8px}
+dialog::backdrop{background:rgba(4,5,8,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+dialog #slot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+dialog>.row{font-size:14px;padding:0 2px;flex:none;gap:10px}
+dialog>.row:first-child b{font-size:15px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+dialog>.row:first-child b span{font-size:11px;font-weight:500;color:#9da4b4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:2px 8px;letter-spacing:0}
+dialog>.row:first-child button{width:34px;height:34px;min-height:34px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#eef1f8;font-size:18px;line-height:1}
+dialog>.row:first-child button svg{width:16px;height:16px;stroke-width:2.2}
+dialog>.row:first-child button:hover{background:rgba(255,255,255,.15);opacity:1}
+dialog>.row:last-child button{padding:7px 14px;min-height:34px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#e4e8f2}
+dialog>.row:last-child button:hover{background:rgba(255,255,255,.13);opacity:1}
+dialog .scene,dialog:has(.reel) .scene{position:relative;inset:auto;transform:none;height:min(calc(94dvh - 118px),690px);width:min(100%,max(264px,calc((94dvh - 118px) * .505)),354px);min-width:0;max-width:100%;aspect-ratio:auto;margin:0 auto}
+dialog:has(.reel){padding:12px 16px 14px}
+dialog .screen{border-radius:24px;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+
+.screen{display:flex;flex-direction:column;background:#0b0e11;color:#f3f5fa;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.screen button:hover{opacity:1}
+.screen button:active{transform:scale(.97)}
+.screen button:focus-visible{outline:2px solid rgba(114,128,255,.85);outline-offset:2px}
+.screen .status{flex:none;height:auto;min-height:0;padding:2.6cqw 5.5cqw 1.8cqw;font-size:3.2cqw;font-weight:600;letter-spacing:-.01em;color:#f5f7fb;z-index:2;background:#0b0e11}
+.screen .island{width:28%;height:5.2cqw;background:#000;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.screen .sig{display:inline-flex;align-items:center;gap:1.4cqw;font-style:normal}
+.screen .sig i{font-style:normal;font-size:2.9cqw;font-weight:700;letter-spacing:-.02em}
+.screen .sig svg{width:5.8cqw;height:2.9cqw;display:block}
+.screen .view{flex:1;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:17cqw;font-size:3.8cqw;line-height:1.42}
+.screen .view::-webkit-scrollbar{display:none}
+.screen .view.chat-mode{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16.5cqw}
+.screen .view button{min-height:0}
+.screen .muted{color:#8f96a6;font-size:3.1cqw;line-height:1.3}
+
+/* Liquid Glass Dock */
+.screen .dock{position:absolute;bottom:2.5cqw;left:3cqw;right:3cqw;width:auto;height:13.2cqw;min-height:46px;max-height:58px;border-radius:999px;padding:1cqw;gap:.6cqw;background:linear-gradient(180deg,rgba(28,31,42,.80),rgba(13,16,23,.90));backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border:1px solid rgba(255,255,255,.15);box-shadow:0 12px 32px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.22);z-index:8}
+.screen .dock button{flex:1;height:100%;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55cqw;font-size:2.45cqw;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.55);position:relative;transition:color .2s,background .2s,transform .15s;min-height:0}
+.screen .dock button:hover{color:rgba(255,255,255,.86)}
+.screen .dock svg{width:4.4cqw;height:4.4cqw;margin:0;stroke-width:1.8}
+.screen .dock [aria-pressed=true]{color:#fff;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 10px rgba(0,0,0,.32)}
+.screen .dock .dot{position:absolute;top:1.7cqw;right:24%;width:1.7cqw;height:1.7cqw;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 1.5px #11141c,0 0 8px rgba(245,158,11,.85)}
+
+/* Feed Tab */
+.screen .postflag{margin:1.5cqw 3.8cqw 0;padding:1.8cqw 3cqw;border-radius:2.8cqw;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);color:#86efac;font-size:3cqw;font-weight:500;display:flex;align-items:center;gap:1.8cqw}
+.screen .postflag i,.screen .live-pill i{width:1.7cqw;height:1.7cqw;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;display:inline-block;flex:none}
+.screen .studio{display:flex;align-items:center;justify-content:space-between;gap:2.5cqw;padding:2.6cqw 3.8cqw 2.4cqw}
+.screen .studio-id{display:flex;align-items:center;gap:2.6cqw;min-width:0}
+.screen .avatar{width:9.4cqw;height:9.4cqw;border-radius:3cqw;display:grid;place-items:center;background:linear-gradient(145deg,#2a3250,#171c2b);color:#c7d0ff;border:1px solid rgba(114,132,255,.38);font-size:3.3cqw;font-weight:700;letter-spacing:-.02em;padding:0;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.screen .studio-name{display:flex;align-items:center;gap:1.2cqw;font-size:3.6cqw;font-weight:600;letter-spacing:-.02em;color:#f6f8fc;line-height:1.2}
+.screen .vcheck{width:3.4cqw;height:3.4cqw;flex:none;color:#3897f0}
+.screen .live-pill{display:inline-flex;align-items:center;gap:1.4cqw;padding:1.2cqw 2.6cqw;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:2.9cqw;font-weight:600;color:#eef2fb;flex:none}
+
+.screen .stories{padding:.6cqw 3.8cqw 3.4cqw;gap:3.2cqw;overflow-x:auto;scrollbar-width:none}
+.screen .stories::-webkit-scrollbar{display:none}
+.screen .stories button{display:flex;flex-direction:column;align-items:center;gap:1.3cqw;font-size:2.85cqw;font-weight:500;color:#cfd5e3;flex:none}
+.screen .stories .ring{width:16.4cqw;height:16.4cqw;border-radius:50%;padding:2px;background:linear-gradient(135deg,#6c78ff,#c084fc 50%,#f5b971);display:grid;place-items:center;transition:transform .18s}
+.screen .stories button:hover .ring{transform:scale(1.04)}
+.screen .stories img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #0b0e11;padding:0;margin:0;background:#12161c}
+
+.screen .feed-card{margin:0 3.2cqw 3.2cqw;border-radius:4.5cqw;background:#12161e;border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+.screen .post{height:60cqw;background:#0a0c10;position:relative;overflow:hidden}
+.screen .post img{width:100%;height:100%;object-fit:cover;background:#0a0c10}
+.screen .post-tag{position:absolute;top:2.8cqw;left:2.8cqw;padding:1.1cqw 2.6cqw;border-radius:999px;background:rgba(12,14,20,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);font-size:2.7cqw;font-weight:600;color:#f4f6fb}
+.screen .count{top:2.8cqw;right:2.8cqw;font-size:2.7cqw;font-weight:600;background:rgba(12,14,20,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:1.1cqw 2.6cqw;color:#f4f6fb}
+.screen .post .pin{top:52%;left:65%;width:9.5cqw;height:9.5cqw;min-width:30px;min-height:30px;font-size:5cqw;font-weight:600;background:linear-gradient(145deg,#ffd39e,#f59e0b);color:#141210;border:2px solid rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.screen .actions{padding:2.6cqw 3.4cqw 2cqw;gap:3.6cqw}
+.screen .actions button{display:inline-flex;align-items:center;justify-content:center;color:#e5e9f2;font-size:3.1cqw;font-weight:500;padding:.8cqw;border-radius:999px}
+.screen .actions svg{width:5cqw;height:5cqw;stroke-width:1.8}
+.screen .actions .liked svg{fill:#ff455f;stroke:#ff455f}
+.screen .actions .pill-btn{padding:1cqw 2.6cqw;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:2.75cqw;color:#cfd5e3}
+.screen .feed-cap{padding:0 3.4cqw 3.2cqw;font-size:3.25cqw;line-height:1.45;color:#cfd5e2}
+.screen .feed-cap b{color:#fff;font-weight:600;margin-right:1.2cqw}
+.screen .feed-time{display:block;margin-top:1.2cqw;font-size:2.7cqw;color:#788092}
+.screen .feed-callout{margin:0 3.2cqw 3cqw;width:calc(100% - 6.4cqw);padding:3cqw 3.4cqw;border-radius:4cqw;background:linear-gradient(135deg,rgba(88,101,242,.18),rgba(24,29,44,.92));border:1px solid rgba(114,128,255,.32);display:flex;align-items:center;justify-content:space-between;gap:2.4cqw;text-align:left}
+.screen .feed-callout.ok{background:linear-gradient(135deg,rgba(34,197,94,.14),rgba(19,24,33,.92));border-color:rgba(34,197,94,.3)}
+.screen .feed-callout small{display:block;margin:0 0 .5cqw;font-size:2.45cqw;letter-spacing:.08em;color:#a5b4fc;text-transform:uppercase;font-weight:600}
+.screen .feed-callout.ok small{color:#86efac}
+.screen .feed-callout b{display:block;font-size:3.3cqw;font-weight:600;color:#fff;line-height:1.25}
+.screen .feed-callout .go{font-size:2.85cqw;font-weight:600;padding:1.4cqw 2.8cqw;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+
+/* Shared Inner Screens (My Build, Upgrades, Payments) */
+.screen .inside{padding:3.4cqw 3.8cqw 5cqw}
+.screen .inside h3{margin:0;font-size:5.6cqw;font-weight:700;letter-spacing:-.035em;color:#fff}
+.screen .top-head{display:flex;align-items:center;justify-content:space-between;gap:2cqw;margin-bottom:3.4cqw}
+.screen .badge{display:inline-flex;align-items:center;gap:1.2cqw;padding:1cqw 2.4cqw;border-radius:999px;font-size:2.65cqw;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#c7cedc}
+.screen .badge.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.34);color:#fcd34d}
+.screen .badge.ok{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.32);color:#86efac}
+.screen .badge.ind{background:rgba(99,102,241,.18);border-color:rgba(129,140,248,.34);color:#c7d2fe}
+
+.screen .hero-card{position:relative;border-radius:4.4cqw;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#12161e;margin-bottom:3.2cqw}
+.screen .hero-card .media{position:relative;height:40cqw;overflow:hidden;background:#0a0c10}
+.screen .hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .hero-card .media:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,14,17,.92))}
+.screen .hero-card .media-cap{position:absolute;left:3.4cqw;right:3.4cqw;bottom:2.8cqw;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw}
+.screen .hero-card .media-cap b{display:block;font-size:4.1cqw;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.2}
+.screen .hero-card .media-cap span{font-size:2.85cqw;color:#b8c0d0}
+.screen .hero-card .price-chip{position:absolute;top:2.8cqw;right:2.8cqw;z-index:1;padding:1.2cqw 2.8cqw;border-radius:999px;background:rgba(12,15,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);font-size:3.2cqw;font-weight:700;color:#fff}
+.screen .prog-wrap{padding:3cqw 3.4cqw 3.4cqw}
+.screen .prog-meta{display:flex;justify-content:space-between;font-size:2.9cqw;color:#a5adbe;margin-bottom:1.8cqw}
+.screen .prog-meta b{color:#fff;font-weight:600}
+.screen .prog-bar{height:1.8cqw;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.screen .prog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4f5bd5,#818cf8,#c4b5fd);transition:width .4s ease}
+
+.screen .card{border-radius:4.2cqw;background:#12161e;border:1px solid rgba(255,255,255,.08);padding:1.2cqw 3.6cqw;margin-bottom:3.2cqw}
+.screen .card .row{padding:2.8cqw 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:3.3cqw;gap:2cqw}
+.screen .card .row:last-child{border-bottom:0}
+.screen .card .row span{color:#9ca3b5}
+.screen .card .row b{color:#f4f6fb;font-weight:600}
+.screen .card .row.emph b{font-size:3.8cqw;color:#fff}
+.screen .step-row{display:flex;align-items:center;justify-content:space-between;padding:2.7cqw 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:3.2cqw}
+.screen .step-row:last-child{border-bottom:0}
+.screen .step-l{display:flex;align-items:center;gap:2.4cqw;color:#e8ecf5;font-weight:500}
+.screen .step-dot{width:4.4cqw;height:4.4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.4cqw;flex:none}
+.screen .step-dot.done{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.screen .step-dot.now{background:rgba(99,102,241,.22);color:#a5b4fc;border:1px solid rgba(129,140,248,.5);box-shadow:0 0 10px rgba(99,102,241,.4)}
+.screen .step-dot.next{background:rgba(255,255,255,.05);color:#6e7587;border:1px solid rgba(255,255,255,.1)}
+.screen .step-st{font-size:2.7cqw;color:#8e96a8;font-weight:500}
+.screen .step-st.done{color:#86efac}
+.screen .step-st.now{color:#a5b4fc;font-weight:600}
+
+.screen .inside .btn,.screen .inside .btn-row button{margin:0;width:100%;padding:3.2cqw 3.4cqw;border-radius:3.6cqw;font-size:3.3cqw;font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;gap:1.8cqw;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.06);color:#eef1f8;transition:background .18s,transform .15s,border-color .18s}
+.screen .inside .btn:hover,.screen .inside .btn-row button:hover{background:rgba(255,255,255,.12)}
+.screen .inside .btn.primary,.screen .inside .btn-row .primary{background:linear-gradient(135deg,#5a67f2,#4652d6);border-color:rgba(165,180,252,.35);color:#fff;box-shadow:0 8px 22px rgba(79,91,213,.38),inset 0 1px 0 rgba(255,255,255,.26)}
+.screen .inside .btn.primary:hover,.screen .inside .btn-row .primary:hover{background:linear-gradient(135deg,#6774f8,#515de0)}
+.screen .inside .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-top:2.4cqw}
+.screen .inside .btn-stack{display:flex;flex-direction:column;gap:2.2cqw}
+.screen .inside .desc{font-size:3.3cqw;line-height:1.45;color:#b2b9c9;margin:0 0 3.2cqw}
+.screen .inside .foot-note{text-align:center;font-size:2.75cqw;color:#788092;margin:1.6cqw 0 2.8cqw}
+
+/* Payments Hero Card */
+.screen .bal-card{border-radius:4.6cqw;padding:4cqw 3.8cqw;margin-bottom:3.2cqw;background:radial-gradient(circle at 85% 15%,rgba(99,102,241,.24),transparent 58%),linear-gradient(155deg,#171c28,#10131b);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.screen .bal-card strong{display:block;font-size:8.4cqw;font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.1;margin:1.2cqw 0 1cqw}
+.screen .bal-sub{display:flex;align-items:center;justify-content:space-between;font-size:2.75cqw;color:#9da6b8}
+.screen .bal-card .prog-bar{margin-top:2.8cqw;height:1.5cqw}
+
+/* Instagram Direct Chat Tab */
+.screen .chat-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2.4cqw;padding:2.6cqw 3.8cqw;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(11,14,17,.94)}
+.screen .chat-av{position:relative}
+.screen .chat-av .online{position:absolute;right:-.4cqw;bottom:-.4cqw;width:2.5cqw;height:2.5cqw;border-radius:50%;background:#22c55e;border:1.5px solid #0b0e11}
+.screen .chat-thread{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:3.4cqw 3.6cqw 2.4cqw;display:flex;flex-direction:column;gap:2.6cqw}
+.screen .chat-thread::-webkit-scrollbar{display:none}
+.screen .chat-day{align-self:center;font-size:2.55cqw;color:#788092;background:rgba(255,255,255,.04);padding:.8cqw 2.4cqw;border-radius:999px;margin-bottom:.6cqw}
+.screen .msg{max-width:85%;display:flex;flex-direction:column;gap:1cqw}
+.screen .msg.studio-m{align-self:flex-start}
+.screen .msg.user-m{align-self:flex-end;align-items:flex-end}
+.screen .msg-photo{width:54cqw;border-radius:3.8cqw;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#12161e;margin-bottom:.6cqw}
+.screen .msg-photo img{width:100%;height:30cqw;object-fit:cover;display:block}
+.screen .msg-photo span{display:block;padding:1.6cqw 2.6cqw;font-size:2.65cqw;color:#b8c0d1;background:#151a24}
+.screen .bubble{padding:2.6cqw 3.4cqw;font-size:3.3cqw;line-height:1.4;overflow-wrap:anywhere}
+.screen .msg.studio-m .bubble{background:#181c26;border:1px solid rgba(255,255,255,.08);color:#edf0f7;border-radius:4.4cqw 4.4cqw 4.4cqw 1.3cqw}
+.screen .msg.user-m .bubble{background:linear-gradient(135deg,#5a67f2,#4652d6);color:#fff;border-radius:4.4cqw 4.4cqw 1.3cqw 4.4cqw;box-shadow:0 6px 18px rgba(79,91,213,.32)}
+.screen .msg-meta{font-size:2.45cqw;color:#727a8c;padding:0 1cqw}
+.screen .quick-row{flex:none;display:flex;gap:1.8cqw;padding:1.2cqw 3.6cqw 1.8cqw;overflow-x:auto;scrollbar-width:none}
+.screen .quick-row::-webkit-scrollbar{display:none}
+.screen .quick-chip{flex:none;padding:1.5cqw 3cqw;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#d7dcea;font-size:2.85cqw;font-weight:500;white-space:nowrap}
+.screen .quick-chip:hover{background:rgba(99,102,241,.2);border-color:rgba(129,140,248,.4);color:#fff}
+.screen .chat-foot{flex:none;padding:1.4cqw 3.2cqw 2cqw}
+.screen .chat-composer{display:flex;align-items:center;gap:2cqw;padding:1.3cqw 1.4cqw 1.3cqw 1.6cqw;border-radius:999px;background:#151923;border:1px solid rgba(255,255,255,.12);transition:border-color .2s,box-shadow .2s}
+.screen .chat-composer:focus-within{border-color:rgba(114,128,255,.72);box-shadow:0 0 0 3px rgba(88,101,242,.2)}
+.screen .chat-thumb{width:7.4cqw;height:7.4cqw;border-radius:50%;overflow:hidden;border:1.5px solid rgba(129,140,248,.55);flex:none}
+.screen .chat-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .chat-composer input{flex:1;min-width:0;background:transparent!important;border:0;color:#f5f7fb;font-size:3.4cqw;padding:1.2cqw .6cqw;outline:none!important;box-shadow:none!important}
+.screen .chat-composer input::placeholder{color:#788196}
+.screen .chat-send{width:8.2cqw;height:8.2cqw;min-width:28px;min-height:28px;border-radius:50%;background:linear-gradient(135deg,#5e6bf5,#4652d6);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(79,91,213,.45)}
+.screen .chat-send svg{width:4cqw;height:4cqw;stroke-width:2.1}
+
+/* Smooth Zero-Flicker Stories Viewer + iOS Liquid Glass Controls */
+.screen .reel{position:absolute;inset:0;z-index:20;background:#07090d;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:2cqw;padding:3.4cqw 0 3.4cqw;color:#fff;outline:none;animation:openReel .18s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+@keyframes openReel{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.screen .reel .meter{display:flex;align-items:center;margin:0 3.6cqw;gap:1.2cqw;z-index:3}
+.screen .reel .meter i{height:2.5px;flex:1;background:rgba(255,255,255,.26);border-radius:999px;overflow:hidden}
+.screen .reel .meter b{display:block;height:100%;background:#fff;transform-origin:left;will-change:transform}
+.screen .reel .by{display:flex;align-items:center;margin:0 3.6cqw;gap:2.2cqw;font:600 3.5cqw/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;z-index:3}
+.screen .reel .by b{width:8.6cqw;height:8.6cqw;padding:0;display:grid;place-items:center;background:linear-gradient(145deg,#2a3250,#171c2b);border:1px solid rgba(129,140,248,.4);border-radius:2.8cqw;color:#c7d0ff;font-size:3.1cqw;flex:none}
+.screen .reel .by div{flex:1;min-width:0}
+.screen .reel .by span{color:rgba(255,255,255,.66);font-weight:400;font-size:2.85cqw}
+.screen .reel .pause-tag{padding:.9cqw 2.4cqw;border-radius:999px;background:rgba(15,18,24,.65);border:1px solid rgba(255,255,255,.18);font-size:2.6cqw;font-weight:500;color:#fff;opacity:0;transition:opacity .15s;pointer-events:none}
+.screen .reel.is-paused .pause-tag{opacity:1}
+
+.screen .reel .pic{position:relative;min-height:0;touch-action:none;cursor:pointer;overflow:hidden;background:#07090d;user-select:none;-webkit-user-select:none}
+.screen .reel .pic:before{display:none}
+.screen .reel .story-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .16s ease;display:flex;align-items:center;justify-content:center;background:#07090d;will-change:opacity}
+.screen .reel .story-slide.active{opacity:1;pointer-events:auto;z-index:2}
+.screen .reel .story-slide .story-bg{position:absolute;inset:-14%;width:128%;height:128%;object-fit:cover;filter:blur(26px) brightness(.38) saturate(1.2);transform:translateZ(0);pointer-events:none}
+.screen .reel .story-slide .story-fg{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.screen .reel .story-slide.duo{flex-direction:column;gap:3cqw;padding:2cqw 3.6cqw}
+.screen .reel .story-slide.duo figure{position:relative;z-index:1;margin:0;width:100%;flex:1;min-height:0;border-radius:3.6cqw;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.screen .reel .story-slide.duo figure img{position:static;width:100%;height:100%;object-fit:cover;border-radius:0}
+.screen .reel .story-slide.duo figcaption{position:absolute;bottom:2.4cqw;left:2.4cqw;color:#fff;background:rgba(10,12,18,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:1cqw 2.6cqw;font-size:2.8cqw;font-weight:600}
+
+.screen .reel .words{font-size:3.55cqw;line-height:1.42;color:rgba(255,255,255,.92);padding:0 4.2cqw;min-height:9.8cqw;z-index:3}
+.screen .reel .controls{display:flex;align-items:center;justify-content:space-between;margin:0 3.6cqw;gap:2.4cqw;z-index:3}
+
+/* True iOS Liquid Glass Buttons */
+.screen .lg-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;color:#fff;background:linear-gradient(155deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 48%,rgba(255,255,255,.15) 100%);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.52),inset 0 -1px 2px rgba(0,0,0,.28),0 8px 22px rgba(0,0,0,.46);transition:transform .16s cubic-bezier(.2,.8,.2,1),background .18s,border-color .18s,opacity .18s}
+.screen .lg-btn:hover{background:linear-gradient(155deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.22) 100%);border-color:rgba(255,255,255,.4);opacity:1}
+.screen .lg-btn:active{transform:scale(.91)}
+.screen .reel .lg-arrow{width:11.2cqw;height:11.2cqw;min-width:36px;min-height:36px;border-radius:999px;flex:none}
+.screen .reel .lg-arrow svg{width:5.2cqw;height:5.2cqw;stroke-width:2.3}
+.screen .reel .lg-arrow.dim{opacity:.48}
+.screen .reel .lg-exit{width:9.2cqw;height:9.2cqw;min-width:30px;min-height:30px;border-radius:999px;flex:none}
+.screen .reel .lg-exit svg{width:4.4cqw;height:4.4cqw;stroke-width:2.2}
+.screen .reel .lg-cta{flex:1;height:11.2cqw;min-height:36px;border-radius:999px;padding:0 3.6cqw;font-size:3.25cqw;font-weight:600;letter-spacing:-.01em}
+.screen .reel .lg-cta.accent{background:linear-gradient(155deg,rgba(124,138,255,.46) 0%,rgba(79,91,213,.28) 52%,rgba(124,138,255,.36) 100%);border-color:rgba(180,192,255,.48)}
+
+@media(max-width:780px){
+ dialog[open]{margin:0;padding:8px 10px max(10px,env(safe-area-inset-bottom));border:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;gap:6px}
+ dialog .scene,dialog:has(.reel) .scene{width:min(100%,410px);height:100%;max-height:100%;margin:0 auto}
+ dialog .status{display:none}
+ dialog .screen{border-radius:22px}
+ dialog .view{height:auto}
+ .screen .chat-composer input{font-size:16px}
+}
+</style><body class="v0" id="top"><a class="skip" href="#choice">Skip to sample decision</a><main><section class="opening"><div class="frame"><header><a class="brand" href="#top"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>Alvermo</a><nav><a href="#choice">Lighting demo</a><a href="#build">Stories</a><a href="#workshop">Workshop</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav><div class="tools"><button id="motion" aria-label="Toggle motion">Motion on</button><button class="line" onclick="launch(0)">Try demo</button></div></header><div class="intro"><h1>Make the wait<br>part of the<br><em>experience.</em></h1><p>Give trailer buyers one private link for updates, questions and upgrades. Spend less time chasing messages on the workshop floor.</p><button class="cta" onclick="launch(0)">Try the interactive demo</button><button class="link" onclick="document.getElementById('plans').scrollIntoView()">View pricing</button></div><div class="scene" id="demo"><div class="floaters"><button onclick="launch(2)">Can we dim the lights?</button><button onclick="launch(3)"><span>Ambient lighting</span> &nbsp; +£640</button><button onclick="launch(0)">New update from Atlas Workshop</button></div><button class="shot" aria-label="View wiring"><img alt=""></button><button class="shot second" aria-label="View first trip"><img alt=""></button><div class="device"><div class="rim"></div><div class="screen"><div class="status row"><span>9:41</span><i class="island"></i><span class="sig"><i>5G</i><svg viewBox="0 0 26 12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2.6" stroke="currentColor" stroke-width="1.3" fill="none" opacity=".55"/><rect x="3" y="3" width="15" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M23 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg></span></div><div class="view"></div><div class="dock"></div></div></div></div><div class="base"><a href="#build">Explore the project story</a></div></div></section>
 <section class="block live" id="publish"><div><small>Workshop demo</small><h2>One update.<br>Three answers.</h2><p>The bench frame is in. The wiring’s tucked away. The trim comes next. Show your buyer in one post.</p><div class="sender"><div class="strip"><img data-src="6" alt="Bench frame"><img data-src="7" alt="Wiring"><img data-src="11" alt="Oak sample"></div><button class="cta" id="sendLive">Publish update</button><span>Sample project</span></div></div>
 <div class="receiver"><div class="inbox"><div>How’s our trailer coming along?</div><div>Where’s the fuse panel?</div><div>Can we see the oak finish?</div></div>
 <div class="handset"><div class="notch"></div><div class="heads"><img data-src="6" alt=""><b>Atlas Workshop<br><span id="percent" aria-live="polite">50% built</span></b></div><div class="track"></div><div class="incoming"><img data-src="6" alt="Oak bench"><img data-src="7" alt="Fuses"><img data-src="11" alt="Oak sample"></div><div class="reply">♥ &nbsp; Love the oak!</div><button onclick="story(0)" class="link">Open story</button></div></div></section><section id="build" class="block"><div><small>Private build stories</small><h2>“Any news on<br>our trailer?”</h2><p>Give buyers a reason to open their project link before they reach for your number. A photo and a few words show what changed this week.</p><button class="cta" onclick="launch('story')">Watch the build</button></div><div class="prints"><button onclick="story(0)"><img data-src="6" alt=""><span>▶ &nbsp; Joinery</span></button><button onclick="story(2)"><img data-src="7" alt=""><span>▶ &nbsp; Wiring</span></button><button onclick="story(4)"><img data-src="8" alt=""><span>▶ &nbsp; First trip</span></button></div></section>
@@ -194,71 +407,168 @@ body:not(.calm) .reel{animation-duration:.16s}
 document.querySelectorAll("[data-src]").forEach(el=>el.src=asset(el.dataset.src));const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
 const paths=['M3 11 12 3l9 8v10h-6v-7H9v7H3Z','M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5','M21 3 3 10l8 3 3 8Z M11 13 21 3','M10 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z M19 2v5 M16.5 4.5h5','M2 5h20v14H2Z M2 10h20','M12 21C-8 9 6-2 12 6 18-2 32 9 12 21Z','M21 11a9 9 0 0 1-13 8l-6 2 2-6A9 9 0 1 1 21 11Z','M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6']
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'
+const vcheck='<svg class="vcheck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3897f0" stroke="none"/><path d="M8.4 12.2l2.3 2.4 4.9-5.1" stroke="#fff" stroke-width="2.2" fill="none"/></svg>'
+const STORY_DECK=[0,2,3,4]
+const STORY_META={
+ 0:{label:'Latest',sub:'Latest · 2h ago',copy:'The oak bench is going in. Next up, the cushions and trim.'},
+ 2:{label:'Wiring',sub:'Wiring · 2d ago',copy:'The fuse panel stays within reach behind a hinged oak door.'},
+ 3:{label:'Lighting',sub:'Lighting option · +£640',copy:'Soft light follows the curve of the ceiling. The dimmer is included.'},
+ 4:{label:'First trip',sub:'First trip · Preview',copy:'A preview of your first morning by the lake. Thanks for taking us along.'},
+ 5:{label:'Workshop',sub:'Workshop · Today',copy:'The exterior trim is on. We’re checking the window seals.'}
+}
 const data=[['Atlas Workshop','AW','Lakeside caravan','Dimmable cabin lighting','We can fit warm LED strips along the oak trim. The price includes the dimmer, wiring and fitting.',[6,4,7,10,8],['Latest','Preview','Wiring','Lighting','Inspiration'],'The oak bench is taking shape. Swipe to see the lighting option before we fit the trim.','Once the trim goes in, adding lights means reopening the ceiling. Let buyers see the difference and decide while the work is still accessible.',35480]]
 const states=data.map(()=>({liked:false,status:'Awaiting decision',messages:[]}))
 let niche=0,d,s,page=0,slide=0
 const money=n=>'£'+n.toLocaleString('en-GB'),total=()=>money(d[9]+(s.status==='Approved'?640:0))
-const img=i=>asset(i===5?0:d[5][i]),row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
+const img=i=>asset(i===5?0:d[5][i]),row=(a,b,cls='')=>'<div class="row '+cls+'"><span>'+a+'</span><b>'+b+'</b></div>'
+function sendChatMsg(text){
+ const clean=(text||'').trim();if(!clean)return
+ const ctx=STORY_META[slide]?.label||d[6][slide]||'Workshop'
+ s.messages.push(ctx+' · '+clean)
+ panel(2);render(2)
+ const t=$('.chat-thread');if(t)t.scrollTop=t.scrollHeight
+}
 function render(i){
  stopViewer();page=+i;if(!page&&slide!==3)slide=0;$('.story')?.remove()
- $('.dock').innerHTML=['Feed','My Build','Chat','Upgrades','Payments'].map((t,j)=>'<button aria-pressed="'+(page===j)+'" onclick="render('+j+')">'+icon(j)+t+'</button>').join('')
- const v=$('.view');v.scrollTop=0
+ const pending=s.status==='Awaiting decision'
+ $('.dock').innerHTML=['Feed','My Build','Chat','Upgrades','Payments'].map((t,j)=>'<button aria-pressed="'+(page===j)+'" onclick="render('+j+')">'+icon(j)+t+(j===3&&pending?'<i class="dot" aria-hidden="true"></i>':'')+'</button>').join('')
+ const v=$('.view');v.classList.toggle('chat-mode',page===2);v.scrollTop=0
+ const pct=s.posted?65:50
  if(!page){
- v.innerHTML=`<div>${s.posted?'<div class="postflag">New workshop update</div>':""}<div class="studio"><b class="avatar">${d[1]}</b><div><b>${d[0]}</b><div class="muted">${d[2]} · ${s.posted?65:50}% built</div></div></div>
- <div class="stories">${d[6].map((t,j)=>'<button onclick="story('+j+')"><img alt="" src="'+img(j)+'">'+t+'</button>').join('')}</div>
- <div class="post"><img alt="${slide?"Lighting preview":"Workshop"}" src="${slide?img(3):s.posted?asset(6):asset(0)}"><span class="count">${slide?2:1} / 2</span><button class="pin" aria-label="Explore ${d[3]}" onclick="render(3)">+</button></div>
- <div class="actions"><button aria-label="Like" aria-pressed="${s.liked}" onclick="s.liked=!s.liked;render(0)" style="color:${s.liked?'#ff785f':'white'}">${icon(5)}</button><button aria-label="Ask the studio" onclick="if(!slide)slide=5;render(2)">${icon(6)}</button><button aria-label="Next photo" onclick="slide=slide?0:3;render(0)">${slide?2:1} / 2</button><button aria-label="Full screen story" onclick="story(slide?3:5)">${icon(7)}</button></div>
- <div style="padding:0 4cqw 6cqw">${d[6][slide]} · ${d[7]}</div></div>`
- swipe($('.post'),()=>{slide=slide?0:3;render(0)});return}
+  const callout=pending
+   ?`<button class="feed-callout" onclick="render(3)"><div><small>Open build window</small><b>${d[3]} · +£640</b></div><span class="go">Review ›</span></button>`
+   :s.status==='Approved'
+   ?`<button class="feed-callout ok" onclick="render(4)"><div><small>Approved extra</small><b>${d[3]} included</b></div><span class="go">${total()}</span></button>`
+   :''
+  v.innerHTML=`<div>${s.posted?'<div class="postflag"><i></i>New workshop update · Just now</div>':''}<div class="studio"><div class="studio-id"><b class="avatar">${d[1]}</b><div><div class="studio-name">${d[0]}${vcheck}</div><div class="muted">${d[2]}</div></div></div><span class="live-pill"><i></i>${pct}%</span></div>
+  <div class="stories">${STORY_DECK.map(id=>'<button onclick="story('+id+')"><span class="ring"><img alt="" src="'+img(id)+'"></span>'+STORY_META[id].label+'</button>').join('')}</div>
+  <div class="feed-card"><div class="post"><img alt="${slide?'Lighting preview':'Workshop'}" src="${slide?img(3):s.posted?asset(6):asset(0)}"><span class="post-tag">${slide?'Lighting option':'Stage 3 · Joinery'}</span><span class="count">${slide?2:1} / 2</span><button class="pin" aria-label="Explore ${d[3]}" onclick="render(3)">+</button></div>
+  <div class="actions"><button class="${s.liked?'liked':''}" aria-label="Like" aria-pressed="${s.liked}" onclick="s.liked=!s.liked;render(0)">${icon(5)}</button><button aria-label="Ask the studio" onclick="if(!slide)slide=5;render(2)">${icon(6)}</button><button class="pill-btn" aria-label="Next photo" onclick="slide=slide?0:3;render(0)">${slide?'Lighting · 2/2':'Build · 1/2'}</button><button aria-label="Full screen story" onclick="story(slide?3:5)">${icon(7)}</button></div>
+  <div class="feed-cap"><b>${d[0]}</b>${d[7]}<span class="feed-time">${s.posted?'Updated just now':'Updated 2 hours ago'}</span></div></div>${callout}</div>`
+  swipe($('.post'),()=>{slide=slide?0:3;render(0)});return
+ }
+ if(page===2){
+  const ctxLabel=STORY_META[slide]?.label||d[6][slide]||'Workshop'
+  v.innerHTML=`<div class="chat-head"><div class="studio-id"><div class="chat-av"><b class="avatar">${d[1]}</b><i class="online"></i></div><div><div class="studio-name">${d[0]}${vcheck}</div><div class="muted">Direct project thread</div></div></div><span class="badge">Demo</span></div>
+  <div class="chat-thread" id="messages"><span class="chat-day">Today</span><div class="msg studio-m"><div class="msg-photo"><img src="${img(slide)}" alt="${ctxLabel}"><span>${ctxLabel} · Attached photo</span></div><div class="bubble">We’re fitting the oak bench this week. Tap below if you’d like to check any detail before trim goes on.</div><span class="msg-meta">10:14 · ${d[0]}</span></div></div>
+  ${s.messages.length?'':'<div class="quick-row"><button type="button" class="quick-chip" onclick="sendChatMsg(\'Can we dim the lights?\')">Can we dim the lights?</button><button type="button" class="quick-chip" onclick="sendChatMsg(\'Oak finish looks great!\')">Oak finish looks great!</button></div>'}
+  <div class="chat-foot"><form class="chat-composer" autocomplete="off"><span class="chat-thumb"><img src="${img(slide)}" alt=""></span><input required maxlength="150" aria-label="Question" placeholder="Message ${d[0]}…"><button class="chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></form></div>`
+  const thread=$('#messages')
+  for(const m of s.messages){
+   const wrap=document.createElement('div');wrap.className='msg user-m'
+   const bub=document.createElement('div');bub.className='bubble';bub.textContent=m.replace(/^[^·]+·\s*/,'')
+   const meta=document.createElement('span');meta.className='msg-meta';meta.textContent='Just now · Saved in demo'
+   wrap.append(bub,meta);thread.append(wrap)
+  }
+  thread.scrollTop=thread.scrollHeight
+  $('.screen form').onsubmit=e=>{e.preventDefault();sendChatMsg($('.screen form input').value)}
+  return
+ }
  let html=''
- if(page===1)html='<h3>My Build</h3><img class="wide" alt="Progress" src="'+img(0)+'"><b>'+d[2]+'</b>'+row(d[6][0],s.posted?'65%':'50%')+'<button onclick="story(1)">Compare before & now</button><button onclick="render(4)">View agreed total</button>'
- if(page===2)html='<h3>Project chat</h3><img class="wide" src="'+img(slide)+'" alt="Selected photo"><div class="muted">Sample conversation · Nothing is sent</div><div id="messages"></div><form><input required maxlength="150" aria-label="Question" placeholder="Ask about this photo" style="width:100%;margin-top:12px;padding:12px;font-size:16px"><button>Send in demo</button></form>'
- if(page===3)html='<h3>'+d[3]+'</h3><img class="wide" src="'+img(3)+'" alt="Project detail">'+d[4]+row('Current quote',money(d[9]))+row('Optional extra','+£640')+row('With upgrade',money(d[9]+640))+(s.status==='Awaiting decision'?'<button onclick="decide(true)">Add for £640</button><button onclick="decide(false)">Keep original quote</button>':'<b>'+s.status+'</b><button onclick="reset()">Reset example</button>')+'<button onclick="render(2)">Ask a question</button>'
- if(page===4)html='<h3>Payments</h3><div class="muted">Agreed total</div><strong>'+total()+'</strong>'+row('Base project',money(d[9]))+row('Approved extras',s.status==='Approved'?'£640':'£0')+row(d[3],s.status)+'<br>Sample only. No payment taken.<button onclick="business()">See workshop view</button><button onclick="reset()">Reset example</button>'
+ if(page===1){
+  html=`<div class="top-head"><h3>My Build</h3><span class="badge ind">Stage 3 of 5</span></div>
+  <div class="hero-card"><div class="media"><img alt="Progress" src="${img(0)}"><div class="media-cap"><div><b>${d[2]}</b><span>Oak joinery in progress</span></div></div></div><div class="prog-wrap"><div class="prog-meta"><span>Overall build progress</span><b>${pct}%</b></div><div class="prog-bar"><i style="width:${pct}%"></i></div></div></div>
+  <div class="card"><div class="step-row"><span class="step-l"><i class="step-dot done">✓</i>Chassis &amp; shell</span><span class="step-st done">Done</span></div><div class="step-row"><span class="step-l"><i class="step-dot done">✓</i>Insulation &amp; wiring</span><span class="step-st done">Done</span></div><div class="step-row"><span class="step-l"><i class="step-dot now">•</i>Oak bench joinery</span><span class="step-st now">${pct}%</span></div><div class="step-row"><span class="step-l"><i class="step-dot next">4</i>Lighting &amp; trim</span><span class="step-st">${s.status==='Approved'?'Upgraded':'Next'}</span></div></div>
+  <div class="btn-row"><button class="primary" onclick="story(0)">Watch stories</button><button onclick="render(4)">Payments</button></div>`
+ }
+ if(page===3){
+  const badgeCls=pending?'warn':s.status==='Approved'?'ok':''
+  const badgeTxt=pending?'Open window':s.status
+  html=`<div class="top-head"><h3>Upgrades</h3><span class="badge ${badgeCls}">${badgeTxt}</span></div>
+  <div class="hero-card"><div class="media"><img src="${img(3)}" alt="Lighting option"><span class="price-chip">+£640</span><div class="media-cap"><div><b>${d[3]}</b><span>Dimmer, wiring &amp; fitting</span></div></div></div></div>
+  <p class="desc">${d[4]}</p>
+  <div class="card">${row('Current quote',money(d[9]))}${row('Optional extra','+£640')}${row('With upgrade',money(d[9]+640),'emph')}</div>
+  ${pending?'<div class="btn-stack"><button class="btn primary" onclick="decide(true)">Approve upgrade · +£640</button><div class="btn-row"><button onclick="decide(false)">Keep original</button><button onclick="render(2)">Ask workshop</button></div></div>':'<div class="card">'+row('Decision',s.status,'emph')+row('Agreed total',total())+'</div><div class="btn-row"><button onclick="render(2)">Ask workshop</button><button onclick="reset()">Reset demo</button></div>'}`
+ }
+ if(page===4){
+  const statusCls=pending?'warn':s.status==='Approved'?'ok':''
+  html=`<div class="top-head"><h3>Payments</h3><span class="badge">Sample record</span></div>
+  <div class="bal-card"><div class="muted">Agreed build total</div><strong>${total()}</strong><div class="bal-sub"><span>Deposit recorded · 50%</span><span>incl. VAT</span></div><div class="prog-bar"><i style="width:${pct}%"></i></div></div>
+  <div class="card">${row('Base project',money(d[9]))}${row('Approved extras',s.status==='Approved'?'£640':'£0')}<div class="row"><span>${d[3]}</span><span class="badge ${statusCls}">${s.status}</span></div></div>
+  <div class="foot-note">Sample only · No payment taken</div>
+  <div class="btn-row"><button class="primary" onclick="business()">Workshop view</button><button onclick="reset()">Reset demo</button></div>`
+ }
  v.innerHTML='<div class="inside">'+html+'</div>'
- if(page===2){for(const m of s.messages){let a=document.createElement('div');a.textContent=m;a.style.cssText='padding:10px;overflow-wrap:anywhere';$('#messages').append(a)}$('form').onsubmit=e=>{e.preventDefault();s.messages.push((d[6][slide]||"Workshop")+" · "+$('form input').value);panel(2);render(2);v.scrollTop=v.scrollHeight}}
 }
 function swipe(el,fn){let start;el.ontouchstart=e=>start=e.touches[0].clientX;el.ontouchend=e=>{let dx=start-e.changedTouches[0].clientX;if(Math.abs(dx)>40)fn(Math.sign(dx))}}
 let viewer=null
 function stopViewer(){if(!viewer)return;viewer.abort();viewer=null;$('.reel')?.remove();$('.view').inert=$('.dock').inert=false}
 function story(j){
+ if(j===1)j=0
  if(!dlg.open)launch(0)
- stopViewer()
- const ctrl=viewer=new AbortController(),signal=ctrl.signal
  const single=j===5
- const titles=['Latest','Design preview','Wiring','Lighting','Inspiration','Workshop']
- const copy=['The oak bench is going in. Next up, the cushions and trim.','Slide to compare the bare shell with the proposed lounge.','The fuse panel stays within reach behind a hinged oak door.','Soft light follows the curve of the ceiling. The dimmer is included.','A preview of your first morning by the lake. Thanks for taking us along.','The exterior trim is on. We’re checking the window seals.']
+ const deck=single?[5]:STORY_DECK
+ const startIdx=Math.max(0,deck.indexOf(j))
+ if(viewer&&viewer.single===single){viewer.go(startIdx);return}
+ stopViewer()
+ const ctrl=new AbortController(),signal=ctrl.signal
  const el=document.createElement('div');el.className='reel'
  $('.view').inert=$('.dock').inert=true
  $('.screen').append(el)
- let paused=calm||single,hold=false,elapsed=0,start=performance.now(),raf,down
- el.innerHTML='<div class="meter">'+titles.slice(0,single?1:5).map((_,k)=>'<i><b style="transform:scaleX('+(k<j&&!single?1:0)+')"></b></i>').join('')+'</div><div class="by"><b>AW</b><div>Atlas Workshop<br><span>'+titles[j]+'</span></div><button class="pause"></button><button class="exit" aria-label="Close story">×</button></div><div class="pic"><img alt="'+titles[j]+'" src="'+(single?asset(0):img(j))+'">'+(j===1?'<img alt="Finished lounge" src="'+asset(1)+'"><input aria-label="Compare before and after" type="range" value="50">':'')+'</div><div class="words">'+copy[j]+'</div><div class="controls"><button aria-label="Previous story">‹</button><button class="answer">'+(j===3?'Review lighting · £640':'Ask about this photo')+'</button><button aria-label="Next story">›</button></div>'
- const q=x=>el.querySelector(x),bar=el.querySelectorAll('.meter b')[single?0:j],pause=q('.pause')
+ const slidesHtml=deck.map(id=>{
+  const src=id===5?asset(0):img(id)
+  if(id===3)return '<div class="story-slide duo" data-id="3"><img class="story-bg" src="'+asset(10)+'" alt=""><figure><img src="'+asset(9)+'" alt="Standard lighting"><figcaption>Standard</figcaption></figure><figure><img src="'+asset(10)+'" alt="Ambient lighting"><figcaption>Ambient lighting · +£640</figcaption></figure></div>'
+  return '<div class="story-slide" data-id="'+id+'"><img class="story-bg" src="'+src+'" alt=""><img class="story-fg" src="'+src+'" alt="'+STORY_META[id].label+'"></div>'
+ }).join('')
+ el.innerHTML='<div class="meter">'+deck.map(()=>'<i><b></b></i>').join('')+'</div><div class="by"><b>AW</b><div>Atlas Workshop<br><span class="st-sub"></span></div><span class="pause-tag">Paused</span><button class="lg-btn lg-exit exit" aria-label="Close story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="pic">'+slidesHtml+'</div><div class="words"></div><div class="controls"><button class="lg-btn lg-arrow prev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="lg-btn lg-cta answer"></button><button class="lg-btn lg-arrow next" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>'
+ const q=x=>el.querySelector(x),bars=[...el.querySelectorAll('.meter b')],slides=[...el.querySelectorAll('.story-slide')]
+ const subEl=q('.st-sub'),wordsEl=q('.words'),ansEl=q('.answer'),prevBtn=q('.prev'),nextBtn=q('.next'),pic=q('.pic')
+ let idx=startIdx,paused=calm||single,hold=false,elapsed=0,last=performance.now(),raf,down,holdTimer
+ if(single){prevBtn.hidden=nextBtn.hidden=true}
+ function syncPaused(){el.classList.toggle('is-paused',(paused&&!single&&!calm)||hold)}
+ function show(nextIndex){
+  idx=Math.max(0,Math.min(deck.length-1,nextIndex))
+  const id=deck[idx],meta=STORY_META[id]
+  slides.forEach((sl,k)=>sl.classList.toggle('active',k===idx))
+  bars.forEach((b,k)=>b.style.transform='scaleX('+(k<idx?1:0)+')')
+  subEl.textContent=meta.sub
+  wordsEl.textContent=meta.copy
+  ansEl.textContent=id===3?'Review lighting · +£640':'Ask about this photo'
+  ansEl.classList.toggle('accent',id===3)
+  prevBtn.classList.toggle('dim',idx===0)
+  elapsed=0;last=performance.now()
+ }
  function exit(){stopViewer();render(0);$('.stories button')?.focus({preventScroll:true})}
- function move(n){if(single||j+n>=5)return exit();story(Math.max(0,j+n))}
- function toggle(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play':'Pause')}
- toggle();pause.onclick=()=>{paused=!paused;toggle()}
- q('.exit').onclick=exit;q('.controls button').onclick=()=>move(-1);q('.controls button:last-child').onclick=()=>move(1)
- q('.answer').onclick=()=>{slide=single?5:j;render(j===3?3:2)}
- if(single){q('.controls button').hidden=q('.controls button:last-child').hidden=pause.hidden=true}
- if(j===1){const range=q('input');range.oninput=()=>{q('.pic').style.setProperty('--pos',range.value+'%');paused=true;toggle()}}
- const pic=q('.pic')
- pic.style.setProperty('--back','url('+ (single?asset(0):img(j)) +')')
- if(j===3){pic.classList.add('duo');pic.innerHTML=[9,10].map((k,i)=>'<figure><img src="'+asset(k)+'" alt=""><figcaption>'+(i?'Ambient lighting':'Standard')+'</figcaption></figure>').join('')}
- pic.onpointerdown=e=>{if(e.target.tagName==='INPUT')return;down=[e.clientX,e.clientY,performance.now()];hold=true;pic.setPointerCapture(e.pointerId)}
- pic.onpointercancel=()=>{hold=false;down=null}
- pic.onpointerup=e=>{if(!down)return;hold=false;let [x,y,t]=down;down=null
- if(y-e.clientY< -65)return exit()
- if(Math.abs(x-e.clientX)>34)return move(x>e.clientX?1:-1)
- if(performance.now()-t<280&&!single)move(x<pic.getBoundingClientRect().left+pic.clientWidth*.33?-1:1)}
- document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key===' '&&e.target===el){e.preventDefault();pause.click()}},{signal})
- el.tabIndex=-1;el.focus({preventScroll:true})
- function tick(now){if(signal.aborted)return;if(!paused&&!hold&&!document.hidden)elapsed+=Math.min(100,now-start);start=now;bar.style.transform='scaleX('+Math.min(1,elapsed/7600)+')';if(elapsed>=7600)return move(1);raf=requestAnimationFrame(tick)}
- signal.addEventListener('abort',()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(tick)
+ function move(n){
+  if(single)return exit()
+  if(idx+n>=deck.length)return exit()
+  if(idx+n<0){show(0);return}
+  show(idx+n)
+ }
+ viewer={abort:()=>ctrl.abort(),single,go:show}
+ q('.exit').onclick=exit
+ prevBtn.onclick=()=>move(-1)
+ nextBtn.onclick=()=>move(1)
+ ansEl.onclick=()=>{const id=deck[idx];slide=id;render(id===3?3:2)}
+ pic.onpointerdown=e=>{down=[e.clientX,e.clientY,performance.now()];pic.setPointerCapture(e.pointerId);clearTimeout(holdTimer);holdTimer=setTimeout(()=>{hold=true;syncPaused()},160)}
+ pic.onpointercancel=()=>{clearTimeout(holdTimer);hold=false;down=null;syncPaused()}
+ pic.onpointerup=e=>{
+  clearTimeout(holdTimer)
+  if(!down)return
+  const wasHold=hold;hold=false;syncPaused()
+  const [x,y,t]=down;down=null
+  const dx=e.clientX-x,dy=e.clientY-y
+  if(dy>65&&Math.abs(dy)>Math.abs(dx))return exit()
+  if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy))return move(dx<0?1:-1)
+  if(!wasHold&&performance.now()-t<280&&!single){const r=pic.getBoundingClientRect();move(x<r.left+r.width*.36?-1:1)}
+ }
+ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key===' '&&!single){e.preventDefault();paused=!paused;syncPaused()}},{signal})
+ show(startIdx);el.tabIndex=-1;el.focus({preventScroll:true})
+ function tick(now){
+  if(signal.aborted)return
+  if(!paused&&!hold&&!document.hidden)elapsed+=Math.min(100,now-last)
+  last=now
+  bars[idx].style.transform='scaleX('+Math.min(1,elapsed/7200)+')'
+  if(elapsed>=7200){move(1);if(signal.aborted)return}
+  raf=requestAnimationFrame(tick)
+ }
+ signal.addEventListener('abort',()=>{clearTimeout(holdTimer);cancelAnimationFrame(raf)})
+ raf=requestAnimationFrame(tick)
 }
 
 
 const scene=$('.scene'),dlg=$('dialog'),origin=scene.parentNode,small=matchMedia('(max-width:780px)')
+;(()=>{const h=dlg.querySelector('.row:first-child');if(h){const b=h.querySelector('b');if(b)b.innerHTML='Sample project <span>Interactive</span>';const x=h.querySelector('button');if(x)x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>'}})()
 let active=0,step=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 const photo=n=>asset(files[n]),source=(q,n)=>$(q).src=photo(n)
 function choose(j){
