@@ -380,11 +380,40 @@ dialog .screen{border-radius:24px;border:1px solid rgba(255,255,255,.12);box-sha
  dialog .view{height:auto}
  .screen .chat-composer input{font-size:16px}
 }
+/* === Modern Luxury X-Ray Reveal (Before & After) === */
+.xray-wrap{min-width:0;width:100%}
+.compare .pair{position:relative;width:100%;aspect-ratio:762 / 506;border-radius:20px;overflow:hidden;background:#0d0f13;box-shadow:0 28px 72px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.08);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate;outline:none}
+.compare .pair:focus-visible{outline:2px solid rgba(255,255,255,.72);outline-offset:4px}
+.compare .pair img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:center;transform:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.compare .pair #end{z-index:1}
+.compare .pair #start{z-index:2;clip-path:circle(var(--r,0px) at var(--lx,54%) var(--ly,38%));will-change:clip-path}
+.compare .pair .lens-ring{position:absolute;z-index:3;left:var(--lx,54%);top:var(--ly,38%);width:calc(var(--ring-r,0px) * 2);height:calc(var(--ring-r,0px) * 2);border-radius:50%;transform:translate(-50%,-50%) scale(var(--ring-scale,1));pointer-events:none;border:1.5px solid rgba(255,255,255,.78);box-shadow:0 16px 38px rgba(0,0,0,.48),0 2px 10px rgba(0,0,0,.28),inset 0 1px 1.5px rgba(255,255,255,.85),inset 0 -1px 2px rgba(0,0,0,.26);opacity:var(--ring-op,0);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1);will-change:left,top,opacity,transform}
+.compare .pair .lens-ring:before{content:'';position:absolute;inset:-1px;border-radius:50%;padding:4px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(255,255,255,.02) 64%,rgba(255,255,255,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:.85}
+.compare .pair .lens-ring:after{display:none}
+.compare .pair.is-full .lens-ring{opacity:0!important;transform:translate(-50%,-50%) scale(1.08)}
+.compare .pair .lens-hit{position:absolute;z-index:4;left:var(--lx,54%);top:var(--ly,38%);width:calc(var(--ring-r,0px) * 2 + 24px);height:calc(var(--ring-r,0px) * 2 + 24px);border-radius:50%;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+.compare .pair.is-dragging .lens-hit{cursor:grabbing}
+.compare .pair.is-full .lens-hit{pointer-events:none}
+.xray-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;min-height:36px}
+.xray-hint{font-size:13.5px;color:#9ea2ac;letter-spacing:-.005em;transition:opacity .45s ease}
+.xray-wrap.has-interacted .xray-hint{opacity:0;pointer-events:none}
+.xray-hint .h-mob{display:none}
+.xray-toggle{flex:none;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:#eef0f5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);transition:background .2s,border-color .2s,color .2s,transform .18s}
+.xray-toggle:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);opacity:1}
+.xray-toggle[aria-pressed=true]{background:#f4f3ef;color:#111317;border-color:#f4f3ef}
+@media(pointer:coarse),(max-width:780px){
+ .compare .pair{aspect-ratio:762 / 506;border-radius:16px}
+ .xray-hint .h-desk{display:none}
+ .xray-hint .h-mob{display:inline}
+ .xray-bar{margin-top:12px;gap:10px}
+ .xray-hint{font-size:13px}
+ .xray-toggle{padding:8px 14px;font-size:13px}
+}
 </style><body class="v0" id="top"><a class="skip" href="#choice">Skip to sample decision</a><main><section class="opening"><div class="frame"><header><a class="brand" href="#top"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>Alvermo</a><nav><a href="#choice">Lighting demo</a><a href="#build">Stories</a><a href="#workshop">Workshop</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav><div class="tools"><button id="motion" aria-label="Toggle motion">Motion on</button><button class="line" onclick="launch(0)">Try demo</button></div></header><div class="intro"><h1>Make the wait<br>part of the<br><em>experience.</em></h1><p>Give trailer buyers one private link for updates, questions and upgrades. Spend less time chasing messages on the workshop floor.</p><button class="cta" onclick="launch(0)">Try the interactive demo</button><button class="link" onclick="document.getElementById('plans').scrollIntoView()">View pricing</button></div><div class="scene" id="demo"><div class="floaters"><button onclick="launch(2)">Can we dim the lights?</button><button onclick="launch(3)"><span>Ambient lighting</span> &nbsp; +£640</button><button onclick="launch(0)">New update from Atlas Workshop</button></div><button class="shot" aria-label="View wiring"><img alt=""></button><button class="shot second" aria-label="View first trip"><img alt=""></button><div class="device"><div class="rim"></div><div class="screen"><div class="status row"><span>9:41</span><i class="island"></i><span class="sig"><i>5G</i><svg viewBox="0 0 26 12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2.6" stroke="currentColor" stroke-width="1.3" fill="none" opacity=".55"/><rect x="3" y="3" width="15" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M23 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg></span></div><div class="view"></div><div class="dock"></div></div></div></div><div class="base"><a href="#build">Explore the project story</a></div></div></section>
 <section class="block live" id="publish"><div><small>Workshop demo</small><h2>One update.<br>Three answers.</h2><p>The bench frame is in. The wiring’s tucked away. The trim comes next. Show your buyer in one post.</p><div class="sender"><div class="strip"><img data-src="6" alt="Bench frame"><img data-src="7" alt="Wiring"><img data-src="11" alt="Oak sample"></div><button class="cta" id="sendLive">Publish update</button><span>Sample project</span></div></div>
 <div class="receiver"><div class="inbox"><div>How’s our trailer coming along?</div><div>Where’s the fuse panel?</div><div>Can we see the oak finish?</div></div>
 <div class="handset"><div class="notch"></div><div class="heads"><img data-src="6" alt=""><b>Atlas Workshop<br><span id="percent" aria-live="polite">50% built</span></b></div><div class="track"></div><div class="incoming"><img data-src="6" alt="Oak bench"><img data-src="7" alt="Fuses"><img data-src="11" alt="Oak sample"></div><div class="reply">♥ &nbsp; Love the oak!</div><button onclick="story(0)" class="link">Open story</button></div></div></section><section id="build" class="block"><div><small>Private build stories</small><h2>“Any news on<br>our trailer?”</h2><p>Give buyers a reason to open their project link before they reach for your number. A photo and a few words show what changed this week.</p><button class="cta" onclick="launch('story')">Watch the build</button></div><div class="prints"><button onclick="story(0)"><img data-src="6" alt=""><span>▶ &nbsp; Joinery</span></button><button onclick="story(2)"><img data-src="7" alt=""><span>▶ &nbsp; Wiring</span></button><button onclick="story(4)"><img data-src="8" alt=""><span>▶ &nbsp; First trip</span></button></div></section>
-<section class="block compare"><div><small>Before &amp; after</small><h2>Show what the<br>walls will hide.</h2><p>Once the panels go up, buyers can’t see the care behind them. Move the lens to reveal the insulation and wiring.</p></div><div class="pair"><img id="end" alt="Finished installation"><img id="start" alt="Insulation and wiring"><i></i><input aria-label="Move the inspection lens" type="range" value="32"></div></section>
+<section class="block compare"><div><small>Before &amp; after</small><h2>Show what the<br>walls will hide.</h2><p>Once the panels go up, the craftsmanship behind them disappears from view. With Alvermo, your clients can revisit the photographs of every stage and see the care that went into their build.</p></div><div class="xray-wrap"><div class="pair" tabindex="0" role="application" aria-label="Interactive before and after inspection lens. Use arrow keys to move the lens or Space to switch between full before and lens view."><img id="end" alt="Finished caravan lounge interior"><img id="start" alt="Bare metal frame, thermal insulation and wiring before panels"><i class="lens-ring" aria-hidden="true"></i><div class="lens-hit" aria-hidden="true"></div></div><div class="xray-bar"><span class="xray-hint"><span class="h-desk">Move the lens to explore an earlier stage.</span><span class="h-mob">Drag the lens to explore an earlier stage.</span></span><button type="button" class="xray-toggle" aria-pressed="false">View full before</button></div></div></section>
 
 <section class="block finishes"><div><small>Sample finish options</small><h2>Which one feels<br>like yours?</h2><p>Let buyers compare the grain and the price before your team orders the timber.</p></div><div class="sample"><div class="timber"><img data-src="11" alt="Natural oak"><img data-src="12" alt="American walnut"><img data-src="13" alt="Smoked oak"></div><div class="swatches"><button>Natural oak</button><button>American walnut</button><button>Smoked oak</button></div><output id="woodprice"></output><p>Preview only · Your quote stays the same</p></div></section><section class="choice block" id="choice"><div><small>Client view · Optional extra</small><h2>Let them see what they could have.</h2><p id="reason"></p><button class="link" onclick="launch(3)">View on the client feed</button></div><div class="receipt"><button class="lamp" onclick="light(!lit)" aria-pressed="false"><img data-src="9" alt="Oak lounge at dusk"><img data-src="10" alt=""><span>Preview lighting</span></button><div class="option"><img alt="Installation detail"><b id="option"></b></div><div id="cost"></div><div class="decisions"><button class="cta" onclick="decide(true)">Add for £640</button><button class="link" onclick="decide(false)">Keep original quote</button></div><div class="result" aria-live="polite"></div><a class="link" href="#workshop">See the workshop view</a></div></section>
 <section class="block numbers"><div><small>Revenue calculator</small><h2>What could one more upgrade be worth?</h2><p>Use your own figures to explore a year of additional sales.</p></div><div class="sample" id="calc"><label>Builds per month <b></b><input type="range" min="1" max="40" value="5"></label><label>Average upgrade <b></b><input type="range" min="10" max="4000" step="10" value="640"></label><label>Extra sales per month <b></b><input type="range" min="0" max="5" value="1"></label><output id="annual"></output><p>Illustrative annual revenue before costs. Assumes up to one extra sale per build. Actual sales may vary.</p></div></section><section class="work" id="workshop"><div><small>Business view</small><h2>Every decision.<br>One place.</h2><p>When it’s time to invoice, the agreed price sits beside the buyer’s decision. No digging through old messages.</p></div><div class="desk"><div class="signal" aria-hidden="true"><img data-src="10" alt=""><strong></strong></div><div class="row"><b>Project workspace</b><span>Sample data</span></div><div class="bar"><button onclick="panel(0)">Decisions</button><button onclick="panel(1)">Updates</button><button onclick="panel(2)">Messages</button></div><div id="panel"></div><div class="row"><button class="link" onclick="launch(0)">Client view</button><button class="link" onclick="reset()">Reset project</button></div></div></section>
@@ -614,7 +643,7 @@ function choose(j){
  all('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===j))
  all('.shot img').forEach((el,k)=>el.src=img(k?4:2))
 
- source('#start',5);source('#end',j?7:15)
+ $('#start').src=asset(5);$('#end').src=asset(1)
  source('.option img',j?7:13);
  $('#reason').textContent=d[8];$('#option').textContent=d[3]
  render(0);sync();scrollFX()
@@ -659,10 +688,162 @@ function business(){$(".desk").classList.remove("send");void $(".desk").offsetWi
 function decide(yes){s.status=yes?'Approved':'Declined';light(yes);active=0;sync();render(4);if(!dlg.open)business()}
 function reset(){light(false);Object.assign(s,{status:'Awaiting decision',messages:[],posted:false,liked:false});slide=0;sync();render(0)}
 all('[data-n]').forEach(b=>b.onclick=()=>choose(+b.dataset.n))
-const lens=$('.pair'),range=$('.pair input')
-function aim(x,y){lens.style.setProperty('--pos',x+'%');lens.style.setProperty('--py',y+'%')}
-range.oninput=()=>aim(range.value,50)
-lens.onpointermove=lens.onpointerdown=e=>{let b=lens.getBoundingClientRect();aim(100*(e.clientX-b.left)/b.width,100*(e.clientY-b.top)/b.height)}
+;(()=>{
+ const wrap=$('.xray-wrap'),lens=$('.compare .pair'),hit=$('.lens-hit'),toggleBtn=$('.xray-toggle')
+ if(!lens||!wrap)return
+ let w=0,h=0,baseR=0,curX=0.54,curY=0.38,tgtX=0.54,tgtY=0.38,curR=0,tgtR=0
+ let fullMode=false,visible=false,demoPlayed=false,demoActive=false,demoStart=0,interacted=false
+ let rafId=0,lastT=0,dragging=false,tapStart=null
+ const clamp01=v=>Math.min(1,Math.max(0,v))
+ function measure(){
+  const b=lens.getBoundingClientRect()
+  if(!b.width||!b.height)return
+  w=b.width;h=b.height
+  baseR=Math.round(w*0.18) // 36% diameter (32–40% spec)
+  const fullR=Math.ceil(Math.hypot(w,h))
+  tgtR=fullMode?fullR:baseR
+  if(!rafId){curR=tgtR;paint()}
+  else paint()
+ }
+ function paint(){
+  if(!w||!h)return
+  const px=(curX*w).toFixed(2)+'px',py=(curY*h).toFixed(2)+'px'
+  lens.style.setProperty('--lx',px)
+  lens.style.setProperty('--ly',py)
+  lens.style.setProperty('--r',curR.toFixed(2)+'px')
+  lens.style.setProperty('--ring-r',baseR+'px')
+ }
+ function startLoop(){
+  if(rafId||!visible)return
+  lastT=performance.now()
+  rafId=requestAnimationFrame(step)
+ }
+ function stopLoop(){if(rafId){cancelAnimationFrame(rafId);rafId=0}}
+ function markInteracted(){
+  demoActive=false
+  if(!interacted){interacted=true;wrap.classList.add('has-interacted')}
+  lens.style.setProperty('--ring-op','1')
+  lens.style.setProperty('--ring-scale','1')
+ }
+ function setTargetFromClient(cx,cy,immediate){
+  const b=lens.getBoundingClientRect()
+  if(!b.width||!b.height)return
+  tgtX=clamp01((cx-b.left)/b.width)
+  tgtY=clamp01((cy-b.top)/b.height)
+  if(immediate||calm){curX=tgtX;curY=tgtY;paint()}
+  else startLoop()
+ }
+ function setFull(next){
+  markInteracted()
+  fullMode=next
+  lens.classList.toggle('is-full',fullMode)
+  toggleBtn.setAttribute('aria-pressed',String(fullMode))
+  toggleBtn.textContent=fullMode?'Back to lens':'View full before'
+  const fullR=Math.ceil(Math.hypot(w||lens.clientWidth,h||lens.clientHeight))
+  tgtR=fullMode?fullR:baseR
+  if(calm){curR=tgtR;paint()}
+  else startLoop()
+ }
+ function step(now){
+  rafId=0
+  if(!visible)return
+  const dt=Math.min(0.05,(now-lastT)/1000)
+  lastT=now
+  if(demoActive&&!calm){
+   const p=Math.min(1,(now-demoStart)/2200)
+   const ease=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2
+   if(p<0.62){
+    const k=p/0.62,ek=k*k*(3-2*k)
+    tgtX=0.33+0.30*ek;tgtY=0.32-0.06*Math.sin(ek*Math.PI)+0.04*ek
+   }else{
+    const k=(p-0.62)/0.38,ek=k*k*(3-2*k)
+    tgtX=0.63-0.09*ek;tgtY=0.36+0.02*ek
+   }
+   if(p>=1)demoActive=false
+  }
+  const f=calm?1:1-Math.exp(-15*dt)
+  const fr=calm?1:1-Math.exp(-11*dt)
+  curX+=(tgtX-curX)*f
+  curY+=(tgtY-curY)*f
+  curR+=(tgtR-curR)*fr
+  paint()
+  const dx=Math.abs(tgtX-curX)*w,dy=Math.abs(tgtY-curY)*h,dr=Math.abs(tgtR-curR)
+  if(demoActive||dx>0.15||dy>0.15||dr>0.35){rafId=requestAnimationFrame(step)}
+  else{curX=tgtX;curY=tgtY;curR=tgtR;paint()}
+ }
+ // Desktop mouse tracking
+ lens.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||fullMode)return
+  markInteracted()
+  setTargetFromClient(e.clientX,e.clientY,false)
+ })
+ lens.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'){
+   if(fullMode)return
+   markInteracted()
+   setTargetFromClient(e.clientX,e.clientY,false)
+   return
+  }
+  // Touch outside lens: record for clean tap without blocking vertical scroll
+  if(e.target!==hit&&!fullMode)tapStart={x:e.clientX,y:e.clientY,t:performance.now()}
+ })
+ lens.addEventListener('pointerup',e=>{
+  if(e.pointerType==='mouse'||!tapStart)return
+  const s=tapStart;tapStart=null
+  if(Math.hypot(e.clientX-s.x,e.clientY-s.y)<12&&performance.now()-s.t<300){
+   markInteracted();setTargetFromClient(e.clientX,e.clientY,false)
+  }
+ })
+ // Mobile direct drag on the lens circle itself (touch-action: none on .lens-hit)
+ hit.addEventListener('pointerdown',e=>{
+  if(fullMode)return
+  e.stopPropagation()
+  dragging=true
+  lens.classList.add('is-dragging')
+  markInteracted()
+  try{hit.setPointerCapture(e.pointerId)}catch{}
+  setTargetFromClient(e.clientX,e.clientY,false)
+ })
+ hit.addEventListener('pointermove',e=>{
+  if(!dragging)return
+  e.stopPropagation()
+  setTargetFromClient(e.clientX,e.clientY,false)
+ })
+ const endDrag=()=>{if(!dragging)return;dragging=false;lens.classList.remove('is-dragging')}
+ hit.addEventListener('pointerup',endDrag)
+ hit.addEventListener('pointercancel',endDrag)
+ // Keyboard navigation
+ lens.addEventListener('keydown',e=>{
+  const d=0.06
+  if(e.key==='ArrowLeft'){e.preventDefault();if(fullMode)setFull(false);markInteracted();tgtX=clamp01(tgtX-d);startLoop()}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(fullMode)setFull(false);markInteracted();tgtX=clamp01(tgtX+d);startLoop()}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(fullMode)setFull(false);markInteracted();tgtY=clamp01(tgtY-d);startLoop()}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(fullMode)setFull(false);markInteracted();tgtY=clamp01(tgtY+d);startLoop()}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();setFull(!fullMode)}
+ })
+ toggleBtn.addEventListener('click',()=>setFull(!fullMode))
+ new ResizeObserver(measure).observe(lens)
+ new IntersectionObserver(entries=>{
+  const isVis=entries.some(e=>e.isIntersecting)
+  visible=isVis
+  if(isVis){
+   measure()
+   lens.style.setProperty('--ring-op','1')
+   lens.style.setProperty('--ring-scale','1')
+   if(!demoPlayed){
+    demoPlayed=true
+    if(!calm){
+     curX=0.33;curY=0.32;tgtX=0.33;tgtY=0.32;curR=baseR*0.9;tgtR=baseR
+     demoActive=true;demoStart=performance.now()
+     startLoop()
+    }else{
+     curX=0.54;curY=0.38;tgtX=0.54;tgtY=0.38;curR=baseR;tgtR=baseR;paint()
+    }
+   }else{startLoop()}
+  }else{stopLoop()}
+ },{threshold:0.3}).observe(lens)
+ measure()
+})()
 all('.shot').forEach((b,j)=>b.onclick=()=>story(j?4:2))
 if(variant===1){
  let startX,dragged=false
