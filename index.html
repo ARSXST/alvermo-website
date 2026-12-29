@@ -1192,14 +1192,696 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
   .so-res-total{font-size:19px}
 }
 
+
+/* === Interactive Commercial Storytelling: The Fourth Message -> Alvermo Stories === */
+#extrasStory{position:relative;scroll-margin-top:0;display:grid;grid-template-columns:minmax(310px,.90fr) minmax(0,1.16fr);column-gap:clamp(36px,5.2vw,84px);align-items:center;align-content:center;min-height:max(660px,100svh);padding:clamp(56px,6svh,88px) var(--pad);background:radial-gradient(ellipse 56% 62% at 74% 46%,rgba(54,62,78,.28),rgba(16,19,26,.88) 54%,#090a0b 92%),#090a0b;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow-x:clip;isolation:isolate}
+
+/* Left Narrative Column */
+.ex-copy{position:relative;z-index:2;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.ex-copy-state{grid-area:1 / 1;display:flex;flex-direction:column;align-items:flex-start;width:100%;transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1),visibility 0s linear .36s}
+.ex-copy-stack{display:grid;width:100%}
+#extrasStory[data-mode="chat"] .ex-copy-chat{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto;transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
+#extrasStory[data-mode="chat"] .ex-copy-portal{opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none}
+#extrasStory[data-mode="portal"] .ex-copy-chat{opacity:0;transform:translateY(-12px);visibility:hidden;pointer-events:none}
+#extrasStory[data-mode="portal"] .ex-copy-portal{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto;transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
+
+#extrasStory .ex-eyebrow{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:rgba(196,202,216,.72);margin:0 0 18px}
+#extrasStory h2.ex-title{font-size:clamp(38px,4.45vw,82px);line-height:1.03;letter-spacing:-.038em;font-weight:500;color:#fafafa;margin:0;text-wrap:balance}
+#extrasStory .ex-desc{margin:20px 0 28px;font-size:clamp(16px,1.18vw,19.5px);line-height:1.54;letter-spacing:-.012em;color:rgba(202,208,220,.84);opacity:1;max-width:34ch}
+
+/* State indicator pills */
+.ex-state-ind{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:12px;font-weight:500;letter-spacing:.01em;color:rgba(176,184,200,.72)}
+.ex-state-dots{display:inline-flex;align-items:center;gap:5px}
+.ex-state-dots i{display:block;height:4px;border-radius:999px;background:rgba(255,255,255,.18);transition:width .36s cubic-bezier(.22,1,.36,1),background .3s ease}
+.ex-state-dots i:first-child{width:18px;background:rgba(255,255,255,.78)}
+.ex-state-dots i:last-child{width:6px}
+#extrasStory[data-mode="portal"] .ex-state-dots i:first-child{width:6px;background:rgba(255,255,255,.22)}
+#extrasStory[data-mode="portal"] .ex-state-dots i:last-child{width:18px;background:#8ebeff;box-shadow:0 0 10px rgba(94,158,255,.55)}
+
+/* Primary CTA with gentle ready cue once 4th draft stops typing */
+.ex-primary-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;min-height:48px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.012em;color:#0b0d12}
+.ex-primary-cta .ex-arrow{display:inline-flex;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.ex-primary-cta:hover .ex-arrow{transform:translateX(3px)}
+.ex-primary-cta.is-ready-cue{box-shadow:0 10px 30px rgba(0,0,0,.50),0 0 0 4px rgba(142,190,255,.18),inset 0 1px 0 #fff!important}
+.ex-primary-cta.is-ready-cue::after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,transparent 24%,rgba(255,255,255,.55) 48%,transparent 72%);transform:translateX(-120%);animation:exCtaSheen 1.15s cubic-bezier(.22,1,.36,1) 1 forwards;pointer-events:none}
+@keyframes exCtaSheen{to{transform:translateX(120%)}}
+
+/* Three delicate inline value accents (State 2) */
+.ex-pillars{display:grid;gap:11px;margin:2px 0 22px;width:100%;max-width:400px}
+.ex-pillar{display:flex;align-items:flex-start;gap:11px}
+.ex-pillar-ico{width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;color:#c2dcff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);margin-top:1px}
+.ex-pillar-ico svg{width:14px;height:14px;stroke-width:1.8}
+.ex-pillar-txt b{display:block;font-size:13.5px;font-weight:600;color:#f3f5fa;line-height:1.25;letter-spacing:-.01em}
+.ex-pillar-txt span{display:block;font-size:13px;line-height:1.38;color:rgba(176,184,200,.80);margin-top:1px}
+
+/* Emotional Culmination Line */
+.ex-culmination{display:none}
+.ex-culmination>div{min-height:0}
+.ex-culmination-inner{border-left:2px solid rgba(134,239,172,.58);padding:2px 0 2px 15px}
+.ex-culmination-line{margin:0;font-size:clamp(21px,1.88vw,30px);line-height:1.18;letter-spacing:-.03em;font-weight:500;color:#fafafa;text-wrap:balance}
+.ex-culmination-line em{background:linear-gradient(112deg,#f4f6fa,#a6ccff 86%);background-clip:text;-webkit-background-clip:text;color:transparent}
+#extrasStory.has-request .ex-culmination-desk{display:block;margin:0 0 22px;animation:exNotifIn .42s cubic-bezier(.22,1,.36,1) both}
+.ex-culmination-mob{display:none}
+
+/* Secondary action row in State 2 */
+.ex-portal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.ex-back-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:rgba(232,236,245,.90);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s ease,border-color .2s ease,transform .18s ease}
+.ex-back-btn:hover{opacity:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.ex-back-btn:active{transform:scale(.97)}
+.ex-replay-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;font-size:13px;font-weight:500;color:rgba(186,194,210,.82);border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;transition:color .2s ease,border-color .2s ease}
+.ex-replay-btn:hover{opacity:1;color:#fff;border-color:rgba(255,255,255,.64)}
+.ex-replay-btn[hidden]{display:none!important}
+
+/* Right Interactive Glass Stage — Both States Share Exact Grid Footprint */
+.ex-stage{position:relative;z-index:1;display:grid;width:100%;max-width:600px;justify-self:end;align-items:stretch;min-width:0}
+.ex-pane{grid-area:1 / 1;min-width:0;display:flex;flex-direction:column;justify-content:center;transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}
+#extrasStory[data-mode="chat"] .ex-pane-chat{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#extrasStory[data-mode="chat"] .ex-pane-portal{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.985)}
+#extrasStory[data-mode="portal"] .ex-pane-chat{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.985)}
+#extrasStory[data-mode="portal"] .ex-pane-portal{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#extrasStory.is-morphing .ex-pane-chat{opacity:0;transition:opacity .22s ease}
+#extrasStory.is-morphing .ex-pane-portal{opacity:1;visibility:visible;pointer-events:none;transform:none;transition:none}
+#extrasStory.is-morphing .ex-portal-head,#extrasStory.is-morphing .ex-story-label,#extrasStory.is-morphing .ex-story-sub{opacity:0;transition:opacity .28s ease}
+#extrasStory.is-morphing .ex-story-ring,#extrasStory.is-morphing .ex-story-badge{opacity:0;transition:opacity .22s ease}
+#extrasStory.is-morphing .ex-upgrade-shell{opacity:0;transform:translateY(14px) scale(.985)}
+#extrasStory.is-morphing.morph-settle .ex-portal-head,#extrasStory.is-morphing.morph-settle .ex-story-label,#extrasStory.is-morphing.morph-settle .ex-story-sub{opacity:1}
+#extrasStory.is-morphing.morph-settle .ex-story-ring,#extrasStory.is-morphing.morph-settle .ex-story-badge{opacity:1}
+#extrasStory.is-morphing.morph-settle .ex-upgrade-shell{opacity:1;transform:none;transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}
+
+.ex-morph-layer{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:visible}
+.ex-morph-token{position:absolute;top:0;left:0;overflow:hidden;border-radius:18px;clip-path:none;-webkit-mask-image:-webkit-radial-gradient(white,black);background:linear-gradient(155deg,rgba(48,55,70,.88),rgba(20,24,32,.96));box-shadow:inset 0 1px .75px rgba(255,255,255,.32),0 18px 42px -10px rgba(0,0,0,.72);will-change:transform,width,height,border-radius,opacity;transform-origin:top left}
+.ex-morph-token .ex-mt-text{position:absolute;inset:0;padding:11px 14px;font-size:12.5px;line-height:1.38;color:rgba(235,240,248,.92);display:flex;align-items:center;overflow:hidden}
+.ex-morph-token .ex-mt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ex-morph-token .ex-mt-ring{position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(226,236,252,.72);box-shadow:inset 0 0 0 2.5px #0c0f15;opacity:0}
+.ex-morph-token.is-lighting .ex-mt-ring{border-color:#93c0ff;box-shadow:inset 0 0 0 2.5px #0c0f15,0 0 16px rgba(94,158,255,.45)}
+
+/* Shared Dark Smoked Liquid Glass Card */
+.ex-glass-card{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(162deg,rgba(28,33,43,.78) 0%,rgba(14,17,24,.94) 55%,rgba(10,12,18,.97) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px .8px rgba(255,255,255,.24),inset 0 -1px 1px rgba(255,255,255,.05),0 34px 86px -20px rgba(0,0,0,.80),0 4px 16px rgba(0,0,0,.40)}
+.ex-glass-card::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;background:radial-gradient(105% 58% at 50% -6%,rgba(196,214,244,.10),transparent 62%)}
+.ex-glass-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.10) 36%,rgba(255,255,255,.04) 68%,rgba(186,212,250,.18) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.ex-glass-card>*{position:relative;z-index:1}
+
+/* State 1 Card — Conversation */
+.ex-chat-card{padding:16px 18px 16px;display:flex;flex-direction:column;gap:12px;width:100%;transition:opacity .48s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1)}
+#extrasStory:not(.intro-started) .ex-chat-card{opacity:.35;transform:translateY(10px)}
+#extrasStory.intro-started .ex-chat-card{opacity:1;transform:none}
+
+.ex-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ex-head-id{display:flex;align-items:center;gap:11px;min-width:0}
+.ex-sprinter-av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 16px rgba(0,0,0,.45);background:#0c0f14}
+.ex-sprinter-av img{width:100%;height:100%;object-fit:cover;object-position:44% 52%;display:block}
+.ex-head-meta{min-width:0}
+.ex-head-meta b{display:block;font-size:14.5px;font-weight:600;color:#fff;letter-spacing:-.015em;line-height:1.2}
+.ex-head-meta span{display:block;font-size:12px;color:rgba(168,176,192,.82);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-demo-pill{flex:none;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.03em;color:rgba(218,224,238,.78);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);white-space:nowrap}
+
+.ex-thread{display:flex;flex-direction:column;gap:11px;padding:2px 0 4px}
+.ex-msg-row{display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0;transform:translateY(10px);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}
+.ex-msg-row.is-shown{opacity:1;transform:none}
+.ex-msg-date{font-size:10.5px;font-weight:500;letter-spacing:.02em;color:rgba(156,165,182,.72);padding:0 4px;font-variant-numeric:tabular-nums}
+.ex-msg-bubble{position:relative;max-width:88%;padding:11px 15px;border-radius:18px 18px 5px 18px;font-size:13.5px;line-height:1.45;color:rgba(242,245,250,.94);background:linear-gradient(155deg,rgba(48,55,70,.72),rgba(24,29,39,.88));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px .6px rgba(255,255,255,.18),0 10px 24px -10px rgba(0,0,0,.55)}
+.ex-msg-meta{font-size:10px;color:rgba(148,158,176,.58);padding:0 4px;letter-spacing:.01em}
+
+/* Unsent 4th Draft Composer */
+.ex-composer-wrap{padding-top:11px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(8px);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}
+.ex-composer-wrap.is-shown{opacity:1;transform:none}
+.ex-composer-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;font-size:10.5px;color:rgba(164,174,192,.76);font-variant-numeric:tabular-nums}
+.ex-draft-pill{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(218,226,242,.74)}
+.ex-composer{display:flex;align-items:flex-end;gap:10px;padding:11px 11px 11px 15px;border-radius:18px;background:rgba(7,9,14,.74);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.03);min-height:56px}
+.ex-draft-text{flex:1;min-width:0;font-size:13.5px;line-height:1.45;color:#f5f7fc;min-height:38px}
+.ex-caret{display:inline-block;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-.14em;border-radius:1px;background:#b8d4ff;box-shadow:0 0 8px rgba(142,190,255,.65);animation:exCaretBlink 1.05s steps(1,end) infinite;animation-play-state:paused}
+#extrasStory.is-inview[data-mode="chat"] .ex-caret{animation-play-state:running}
+@keyframes exCaretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.ex-send-ind{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.24);color:rgba(244,247,252,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.ex-send-ind svg{width:15px;height:15px;stroke-width:2.1}
+
+/* State 2 Card — Alvermo Stories & Upgrade Card */
+.ex-portal-card{padding:16px 18px 16px;display:flex;flex-direction:column;gap:12px;width:100%}
+.ex-portal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);transition:opacity .32s ease}
+.ex-aw-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#eaf2ff;background:linear-gradient(145deg,rgba(88,148,255,.28),rgba(22,30,48,.88));border:1px solid rgba(155,196,255,.38);box-shadow:inset 0 1px 0 rgba(220,238,255,.34)}
+
+/* 4 Circular Stories Row */
+.ex-stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:2px 0}
+.ex-story-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 2px;background:none;border:0;color:#fff;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
+.ex-story-btn:hover{opacity:1}
+.ex-story-btn:active{transform:scale(.96)}
+.ex-story-btn:focus-visible .ex-story-ring{box-shadow:0 0 0 2.5px #fff,0 12px 24px rgba(0,0,0,.6)}
+.ex-story-ring{--ex-ring:clamp(60px,5.4vw,74px);position:relative;display:block;width:var(--ex-ring);height:var(--ex-ring);flex:none;box-sizing:border-box;border-radius:50%;padding:3px;background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(130,144,170,.22) 56%,rgba(255,255,255,.28));box-shadow:0 10px 22px -6px rgba(0,0,0,.62);transition:background .28s ease,transform .28s cubic-bezier(.22,1.25,.36,1),box-shadow .28s ease}
+.ex-story-btn[aria-pressed="true"] .ex-story-ring{background:linear-gradient(140deg,#ffffff 0%,#a6ccff 48%,#5e9eff 100%);transform:scale(1.045);box-shadow:0 14px 28px -6px rgba(0,0,0,.72),0 0 22px -4px rgba(94,158,255,.46)}
+.ex-story-btn[data-requested="true"]:not([aria-pressed="true"]) .ex-story-ring{background:linear-gradient(140deg,#dcfce7 0%,#6ee7b7 54%,#34d399 100%)}
+.ex-story-ring img{position:absolute;inset:3px;display:block;width:calc(100% - 6px);height:calc(100% - 6px);max-width:none;border-radius:50%;object-fit:cover;border:2.5px solid #0c0f15;background:#0c0f15;transition:filter .24s ease}
+.ex-story-btn:not([aria-pressed="true"]) .ex-story-ring img{filter:brightness(.82) saturate(.9)}
+.ex-story-btn:hover:not([aria-pressed="true"]) .ex-story-ring img{filter:brightness(.96) saturate(1)}
+.ex-story-badge{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#10291e;border:1.5px solid rgba(110,231,183,.72);color:#86efac;box-shadow:0 4px 10px rgba(0,0,0,.55);opacity:0;transform:scale(.6);transition:opacity .24s ease,transform .28s cubic-bezier(.22,1.35,.36,1);pointer-events:none}
+.ex-story-badge svg{width:11px;height:11px;stroke-width:2.8}
+.ex-story-btn[data-requested="true"] .ex-story-badge{opacity:1;transform:scale(1)}
+.ex-story-label{font-size:12px;font-weight:500;letter-spacing:-.01em;color:rgba(202,210,224,.78);line-height:1.2;white-space:nowrap;transition:color .2s ease}
+.ex-story-btn[aria-pressed="true"] .ex-story-label{color:#fff;font-weight:600}
+.ex-story-sub{font-size:10.5px;font-weight:500;color:rgba(154,164,182,.72);font-variant-numeric:tabular-nums;line-height:1.1;transition:color .2s ease}
+.ex-story-btn[aria-pressed="true"] .ex-story-sub{color:#9bc4ff}
+
+/* Contextual Upgrade Card */
+.ex-upgrade-shell{display:flex;flex-direction:column;gap:12px;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.ex-upgrade-shell.is-settled .ex-upgrade-card{transform:scale(.99);border-color:rgba(255,255,255,.10)}
+.ex-upgrade-card{border-radius:19px;overflow:hidden;background:linear-gradient(160deg,rgba(22,26,35,.88),rgba(12,15,21,.96));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px .5px rgba(255,255,255,.14),0 14px 32px -12px rgba(0,0,0,.62);transition:opacity .2s ease,transform .36s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.ex-upgrade-card.is-swapping{opacity:.35;transform:translateY(4px)}
+.ex-up-media{position:relative;aspect-ratio:16 / 6.9;overflow:hidden;background:#0a0c11}
+.ex-up-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ex-up-tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:#eef3fc;background:rgba(12,15,22,.68);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.20)}
+.ex-up-body{padding:12px 14px 13px;display:flex;flex-direction:column;gap:6px}
+.ex-up-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ex-up-top h3{margin:0;font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.25}
+.ex-up-price{flex:none;font-size:15px;font-weight:600;letter-spacing:-.015em;color:#a8ceff;font-variant-numeric:tabular-nums}
+.ex-up-desc{margin:0;font-size:13px;line-height:1.45;color:rgba(196,204,218,.86);opacity:1;max-width:none}
+.ex-up-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;flex-wrap:wrap}
+.ex-quote-btn{flex:1;min-width:150px;min-height:42px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:#0b0d12;background:linear-gradient(180deg,#ffffff 0%,#e4eaf3 100%);border:1px solid rgba(255,255,255,.72);box-shadow:0 6px 18px -4px rgba(0,0,0,.52),inset 0 1px 0 #fff;transition:transform .2s cubic-bezier(.22,1,.36,1),background .24s ease,color .24s ease,border-color .24s ease,box-shadow .24s ease}
+.ex-quote-btn:hover:not(:disabled){opacity:1;transform:translateY(-1px);background:#fff}
+.ex-quote-btn:active:not(:disabled){transform:scale(.975)}
+.ex-quote-btn:disabled{cursor:default;color:#bbf7d0;background:linear-gradient(155deg,rgba(22,64,44,.82),rgba(14,40,28,.92));border-color:rgba(110,231,183,.44);box-shadow:inset 0 1px 0 rgba(167,243,208,.24)}
+.ex-quote-btn svg{width:14px;height:14px;stroke-width:2.3}
+.ex-up-note{font-size:11px;color:rgba(154,164,182,.72);white-space:nowrap}
+
+/* Workshop Owner Incoming Request Notification */
+.ex-notif-slot{display:none}
+.ex-notif-slot.is-open{display:block;animation:exNotifIn .36s cubic-bezier(.22,1.14,.36,1) both}
+@keyframes exNotifIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.ex-notif-slot>div{min-height:0}
+.ex-notif{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;padding:13px 15px;background:linear-gradient(155deg,rgba(20,30,42,.92),rgba(12,16,23,.97));border:1px solid rgba(134,239,172,.30);box-shadow:inset 0 1px .75px rgba(210,250,224,.22),0 18px 40px -12px rgba(0,0,0,.72);display:flex;flex-direction:column;gap:5px}
+.ex-notif-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;letter-spacing:.03em}
+.ex-notif-kicker{display:inline-flex;align-items:center;gap:7px;color:#86efac}
+.ex-notif-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.82);flex:none}
+.ex-notif-meta{font-size:10.5px;font-weight:500;color:rgba(170,180,198,.66)}
+.ex-notif-main{font-size:14px;font-weight:600;color:#fff;letter-spacing:-.012em;line-height:1.35}
+.ex-notif-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.ex-notif-price{color:rgba(218,228,242,.88);font-weight:500}
+.ex-notif-review{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#9cc6ff;padding:4px 0;min-height:28px;transition:color .2s ease}
+.ex-notif-review:hover{opacity:1;color:#fff}
+.ex-notif-detail{display:none;overflow:hidden}
+.ex-notif-detail.is-open{display:block;animation:exNotifFade .24s ease both}
+@keyframes exNotifFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ex-notif-detail-inner{margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.45;color:rgba(196,206,222,.86)}
+.ex-notif-detail-inner em{font-style:normal;color:rgba(154,166,186,.78);display:block;margin-top:3px;font-size:11px;background:none;-webkit-text-fill-color:initial}
+
+/* === Standalone Full-Screen Editorial Research Section (#research) === */
+#research.ex-research-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:max(700px,100svh);padding:clamp(64px,7.5svh,110px) var(--pad);background:radial-gradient(ellipse 68% 52% at 50% 0%,rgba(88,144,242,.11),rgba(15,18,26,.86) 50%,#090a0b 90%),#090a0b;border-bottom:1px solid rgba(255,255,255,.06);overflow-x:clip;isolation:isolate}
+.ex-res-wrap{width:100%;max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,3.6svh,44px)}
+
+.ex-res-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.82fr);align-items:end;gap:clamp(20px,4vw,64px)}
+.ex-res-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#c2dcff;background:rgba(94,158,255,.11);border:1px solid rgba(140,188,255,.28);box-shadow:inset 0 1px 0 rgba(210,232,255,.18);margin-bottom:18px}
+.ex-res-kicker svg{width:14px;height:14px;stroke-width:1.8;flex:none}
+.ex-res-heading{margin:0;font-size:clamp(38px,4.55vw,76px);line-height:1.02;letter-spacing:-.038em;font-weight:500;color:#fafafa;text-wrap:balance}
+.ex-res-heading em{font-style:normal;background:linear-gradient(112deg,#f5f7fb,#8d95a4 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex-res-lead{margin:0;font-size:clamp(15.5px,1.2vw,19px);line-height:1.52;letter-spacing:-.012em;color:rgba(196,204,218,.84);opacity:1;max-width:42ch;justify-self:end}
+
+/* Three Sculptural Liquid Glass Research Pillars */
+.ex-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);align-items:stretch}
+.ex-study{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px 22px 20px;border-radius:24px;background:linear-gradient(164deg,rgba(28,33,44,.78) 0%,rgba(14,17,24,.94) 58%,rgba(10,12,18,.98) 100%);-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1px .8px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.04),0 24px 60px -18px rgba(0,0,0,.74);opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.ex-study::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.09) 38%,rgba(255,255,255,.04) 68%,rgba(164,202,255,.18) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.ex-study>*{position:relative;z-index:1}
+#research.visible .ex-study,.calm #research .ex-study{opacity:1;transform:none}
+#research.visible .ex-study:nth-child(2){transition-delay:80ms}
+#research.visible .ex-study:nth-child(3){transition-delay:160ms}
+#research.visible .ex-study:hover{transform:translateY(-4px);box-shadow:inset 0 1px 1px rgba(220,235,255,.32),inset 0 -1px 1px rgba(255,255,255,.06),0 32px 72px -18px rgba(0,0,0,.84)}
+#research.visible .ex-study:hover::after{background:linear-gradient(156deg,rgba(206,228,255,.46) 0%,rgba(148,192,255,.16) 40%,rgba(255,255,255,.05) 70%,rgba(180,214,255,.32) 100%)}
+
+.ex-study-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ex-study-kicker{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9cc4ff;font-variant-numeric:tabular-nums}
+.ex-study-year{font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(168,178,196,.72);font-variant-numeric:tabular-nums}
+
+/* Architectural Inset Conceptual Diagram Stage */
+.ex-viz-stage{position:relative;width:100%;height:112px;border-radius:16px;background:radial-gradient(ellipse 80% 75% at 62% 50%,rgba(94,158,255,.10),rgba(8,10,16,.84) 72%);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:8px 14px;overflow:hidden}
+.ex-viz-stage svg{width:100%;height:100%;max-width:290px;overflow:visible}
+.ex-viz-stage svg{stroke:none;fill:none}.ex-viz-lbl{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;fill:rgba(176,186,204,.72);stroke:none}
+.ex-viz-lbl.is-hi{fill:#c6dfff}
+.ex-study:hover .ex-viz-pulse{transform:scale(1.06);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+
+.ex-study h3{margin:2px 0 0;font-size:clamp(21px,1.72vw,26px);font-weight:600;line-height:1.16;letter-spacing:-.028em;color:#ffffff;text-wrap:balance}
+.ex-study-summary{margin:0;font-size:14.5px;line-height:1.52;color:rgba(202,210,224,.86);opacity:1;max-width:none;flex:1}
+
+.ex-study-foot{margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:9px}
+.ex-study-meta{font-size:12.5px;font-weight:500;color:rgba(166,176,194,.82);line-height:1.35}
+.ex-study-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ex-res-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#eef4ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background .2s ease,border-color .2s ease,transform .18s ease}
+.ex-res-link:hover{opacity:1;background:rgba(94,158,255,.20);border-color:rgba(155,196,255,.46);color:#fff;transform:translateY(-1px)}
+.ex-cite{border:0;margin:0;padding:0;width:100%}
+.ex-cite summary{list-style:none;padding:2px 0;font-size:12px;font-weight:500;color:rgba(156,166,184,.74);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:color .2s ease}
+.ex-cite summary::-webkit-details-marker{display:none}
+.ex-cite summary:after{content:'▾';font-size:10px;opacity:.75;transition:transform .2s ease}
+.ex-cite[open] summary:after{content:'▾';transform:rotate(180deg)}
+.ex-cite summary:hover{color:#dce4f2;opacity:1}
+.ex-cite-title{margin:6px 0 0;font-size:12.5px;line-height:1.42;color:rgba(182,192,210,.82);font-style:italic;opacity:1;max-width:none}
+
+/* Credibility Bottom Bar */
+.ex-res-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.ex-res-disclaimer{margin:0;font-size:13px;line-height:1.48;color:rgba(164,174,192,.78);opacity:1;max-width:68ch}
+.ex-res-next{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:#dbe7fa;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .18s ease}
+.ex-res-next:hover{opacity:1;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+
+/* === Refined Compact Liquid Glass Workshop Console (#workshop) === */
+#workshop.work{grid-template-columns:minmax(300px,.90fr) minmax(0,1.08fr);gap:clamp(36px,5vw,76px);align-items:center;padding:clamp(74px,7.2vw,118px) var(--pad);overflow:visible}
+#workshop .desk{position:relative;isolation:isolate;width:100%;max-width:500px;justify-self:end;padding:20px 22px 18px;border-radius:24px;border:0!important;outline:0!important;transform:none!important;background:linear-gradient(162deg,rgba(28,33,43,.80) 0%,rgba(14,17,24,.94) 56%,rgba(10,12,18,.98) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px .8px rgba(255,255,255,.24),inset 0 -1px 1px rgba(255,255,255,.05),0 30px 76px -18px rgba(0,0,0,.78),0 4px 16px rgba(0,0,0,.38);color:#f4f6fa}
+#workshop .desk::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,.04) 68%,rgba(186,212,250,.18) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+#workshop .desk::after{display:none!important;content:none!important}
+#workshop .desk>*{position:relative;z-index:1}
+#workshop .signal{position:absolute;right:18px;left:auto;top:-19px;z-index:6;display:inline-flex;align-items:center;gap:9px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(16,20,29,.88);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 28px -6px rgba(0,0,0,.64);font-size:12px;font-weight:500;color:#f3f6fc}
+#workshop .signal img{width:34px;height:26px;border-radius:999px;object-fit:cover}
+#workshop .desk>.row:first-of-type{padding:0 0 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px}
+#workshop .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:13px 0 14px;padding:3px;border-radius:999px;background:rgba(8,10,15,.70);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+#workshop .bar button{padding:0 10px;min-height:34px;border:0;border-radius:999px;font-size:12.5px;font-weight:500;color:rgba(190,198,214,.74);opacity:1;text-align:center;transition:background .2s ease,color .2s ease}
+#workshop .bar button:hover{color:#fff;background:rgba(255,255,255,.05)}
+#workshop .bar button[aria-pressed=true]{color:#fff;font-weight:600;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.07));box-shadow:inset 0 1px .5px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.35)}
+#workshop .summary{gap:13px;margin:0 0 12px;padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.35;color:rgba(176,184,200,.84)}
+#workshop .summary img{width:68px;height:50px;aspect-ratio:auto;border-radius:10px;flex:none;object-fit:cover}
+#workshop .summary b{font-size:15px;font-weight:600;color:#fff;letter-spacing:-.015em}
+#workshop #panel .row{padding:10px 2px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+#workshop #panel .row span{color:rgba(182,190,206,.82)}
+#workshop #panel .row b{color:#f5f7fc;font-weight:600}
+#workshop #panel p{margin:10px 0;font-size:13.5px;line-height:1.48;color:rgba(196,204,218,.86)}
+#workshop #panel button.line{width:100%;margin:12px 0 4px;padding:0 16px;min-height:40px;line-height:40px;border-radius:999px;font-size:13px;font-weight:600;color:#f5f7fc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20)}
+#workshop #panel button.line:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.36)}
+#workshop #panel a.link{margin:4px auto 2px;min-height:30px;line-height:30px;font-size:12.5px;color:rgba(184,192,208,.82);width:fit-content}
+#workshop .desk>.row:last-child{margin-top:10px;padding:11px 2px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:0;font-size:12.5px;color:rgba(196,204,218,.86)}
+
+/* Calculator Enhancement */
+.calc-annual-label{display:block;font-size:11px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:rgba(186,194,208,.68);margin-bottom:2px}
+#calc-formula{font-size:14.5px;color:#dfd3c3;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+#calc-sub{padding-top:13px;margin:0 0 12px;border-top:1px solid rgba(255,255,255,.10);font-size:13.5px;line-height:1.45;color:rgba(194,202,216,.80);font-variant-numeric:tabular-nums}
+#calc>p.calc-note{margin:0;font-size:13px;line-height:1.48;color:rgba(168,176,192,.76);opacity:1;max-width:none}
+
+/* Desktop height tuning so entire interactive stage fits cleanly within 1 viewport */
+@media(min-width:861px) and (max-height:840px){
+ #extrasStory{min-height:100svh;padding-block:clamp(36px,4.5svh,58px)}
+ #research.ex-research-section{min-height:100svh;padding-block:clamp(42px,5svh,64px)}
+ .ex-res-wrap{gap:22px}
+ .ex-res-heading{font-size:clamp(32px,3.6vw,56px)}
+ .ex-viz-stage{height:92px}
+ #extrasStory .ex-eyebrow{margin-bottom:12px}
+ #extrasStory h2.ex-title{font-size:clamp(34px,3.8vw,60px)}
+ #extrasStory .ex-desc{margin:14px 0 20px;font-size:15.5px}
+ .ex-chat-card,.ex-portal-card{padding:14px 16px;gap:11px}
+ .ex-thread{gap:8px}
+ .ex-msg-bubble{padding:9px 13px;font-size:13px}
+ .ex-story-ring{--ex-ring:64px;width:64px;height:64px}
+ .ex-up-media{aspect-ratio:16 / 7.2}
+ .ex-up-body{padding:11px 13px 12px}
+}
+
+/* Tablet Research stacking */
+@media(max-width:980px){
+ #research.ex-research-section{min-height:auto;padding:72px var(--pad)}
+ .ex-res-top{grid-template-columns:1fr;gap:14px}
+ .ex-res-lead{justify-self:start}
+ .ex-studies{grid-template-columns:1fr;gap:16px}
+ .ex-study{padding:20px 18px 18px}
+}
+
+/* Mobile Layout (320px - 860px) */
+@media(max-width:860px){
+ #extrasStory{display:flex;flex-direction:column;align-items:stretch;min-height:auto;gap:14px;padding:38px var(--pad) 52px}
+ .ex-copy{order:1}
+ .ex-stage{order:2;justify-self:stretch;max-width:100%}
+ #extrasStory .ex-eyebrow{margin-bottom:6px;font-size:11px}
+ #extrasStory h2.ex-title{font-size:clamp(29px,8.2vw,44px);line-height:1.04}
+ #extrasStory .ex-desc{margin:8px 0 12px;font-size:14px;line-height:1.42;max-width:none}
+ .ex-primary-cta{width:100%;justify-content:center;min-height:44px;font-size:14px;padding:11px 16px}
+ .ex-state-ind{margin-top:8px;font-size:11px}
+ .ex-pillars{display:none}
+ #extrasStory.has-request .ex-culmination-desk,.ex-culmination-desk{display:none}
+ .ex-culmination-mob{display:none}
+ #extrasStory.has-request .ex-culmination-mob{display:block;margin:4px 0 0;animation:exNotifIn .42s cubic-bezier(.22,1,.36,1) both}
+ .ex-culmination-mob .ex-culmination-line{font-size:19px;line-height:1.24}
+ .ex-portal-actions{width:100%;justify-content:space-between}
+ .ex-back-btn{min-height:44px;padding:0 14px;font-size:13px}
+ .ex-replay-btn{min-height:44px}
+
+ .ex-chat-card,.ex-portal-card{padding:12px 13px;border-radius:20px;gap:9px}
+ .ex-chat-head,.ex-portal-head{padding-bottom:8px;gap:8px}
+ .ex-sprinter-av,.ex-aw-av{width:34px;height:34px}
+ .ex-head-meta b{font-size:13.5px}
+ .ex-head-meta span{font-size:11px}
+ .ex-demo-pill{font-size:10px;padding:3px 8px}
+
+ .ex-thread{gap:8px;padding:0}
+ .ex-msg-row{gap:2px}
+ .ex-msg-date{font-size:10px}
+ .ex-msg-bubble{max-width:94%;padding:8px 12px;font-size:12.5px;line-height:1.38;border-radius:15px 15px 4px 15px}
+ .ex-msg-meta{font-size:9.5px}
+ .ex-composer-wrap{padding-top:9px;gap:4px}
+ .ex-composer{padding:8px 9px 8px 12px;min-height:50px;gap:8px;border-radius:15px}
+ .ex-draft-text{font-size:12.5px;line-height:1.38;min-height:34px}
+ .ex-send-ind{width:30px;height:30px}
+ .ex-send-ind svg{width:14px;height:14px}
+
+ .ex-stories{gap:6px}
+ .ex-story-ring{--ex-ring:min(16.5vw,62px);width:var(--ex-ring);height:var(--ex-ring);padding:2.5px}
+ .ex-story-ring img{inset:2.5px;width:calc(100% - 5px);height:calc(100% - 5px);border-width:2px}
+ .ex-story-label{font-size:11px}
+ .ex-story-sub{font-size:10px}
+ .ex-story-badge{width:18px;height:18px}
+ .ex-story-badge svg{width:10px;height:10px}
+
+ .ex-up-media{aspect-ratio:16 / 8.5}
+ .ex-up-body{padding:12px 13px 13px}
+ .ex-up-top h3{font-size:15.5px}
+ .ex-up-price{font-size:14px}
+ .ex-up-desc{font-size:12.5px}
+ .ex-up-foot{flex-direction:column;align-items:stretch;gap:6px}
+ .ex-quote-btn{width:100%;min-height:44px}
+ .ex-up-note{text-align:center}
+
+ #research.ex-research-section{padding:58px var(--pad) 60px}
+ .ex-res-wrap{gap:22px}
+ .ex-res-kicker{margin-bottom:12px;font-size:10.5px}
+ .ex-res-heading{font-size:clamp(32px,9vw,46px)}
+ .ex-res-lead{font-size:14.5px}
+ .ex-study{padding:18px 16px 16px;border-radius:20px;gap:11px}
+ .ex-viz-stage{height:96px}
+ .ex-study h3{font-size:20px}
+ .ex-study-summary{font-size:13.5px}
+ .ex-res-footer{flex-direction:column;align-items:flex-start;gap:14px}
+ #workshop.work{padding:64px var(--pad) 58px}
+ #workshop .desk{max-width:100%;padding:18px 15px 14px;border-radius:20px;margin-top:16px}
+ #workshop .signal{top:-16px;right:12px;font-size:11.5px;padding:4px 10px 4px 4px}
+ #workshop .signal img{width:28px;height:22px}
+}
+
+@media(max-width:360px){
+ .ex-chat-card,.ex-portal-card{padding:11px 10px;border-radius:19px}
+ .ex-msg-bubble,.ex-draft-text{font-size:12px;line-height:1.34}
+ .ex-msg-bubble{padding:7px 10px}
+ .ex-demo-pill{display:none}
+ .ex-stories{gap:4px}
+ .ex-story-ring{--ex-ring:54px;width:54px;height:54px}
+ .ex-story-label{font-size:10.5px}
+ .ex-story-sub{font-size:9.5px}
+}
+
+/* Reduced Motion & Calm Mode */
+body.calm #extrasStory *,body.calm #extrasStory *::before,body.calm #extrasStory *::after,body.calm #research *{transition:none!important;animation:none!important}
+body.calm .ex-caret{opacity:1!important}
+body.calm .ex-primary-cta.is-ready-cue::after{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ #extrasStory *,#extrasStory *::before,#extrasStory *::after{transition:none!important;animation:none!important}
+ .ex-caret{opacity:1!important}
+ .ex-primary-cta.is-ready-cue::after{display:none!important}
+}
+
+
+/* === Tactile Liquid Glass Wood Finish Configurator (.finishes) === */
+.finishes{background:radial-gradient(ellipse 58% 60% at 74% 48%,rgba(54,48,42,.26),rgba(14,16,21,.92) 56%,#090a0b 92%),#090a0b}
+.finishes .sample{position:relative;isolation:isolate;overflow:hidden;padding:18px 20px 18px;border-radius:26px;border:0;background:linear-gradient(162deg,rgba(28,32,42,.80) 0%,rgba(14,17,24,.94) 56%,rgba(10,12,18,.98) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px .8px rgba(255,255,255,.24),inset 0 -1px 1px rgba(255,255,255,.05),0 30px 76px -18px rgba(0,0,0,.78)}
+.finishes .sample::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,.04) 68%,rgba(186,212,250,.18) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.finishes .sample>*{position:relative;z-index:1}
+.finishes .timber{position:relative;aspect-ratio:16 / 7.6;border-radius:17px;overflow:hidden;background:#0a0c10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.finishes .timber img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:opacity .52s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1);transform:scale(1.03)}
+.finishes .timber img.is-active{transform:scale(1)}
+.finishes .timber-badge{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:-.01em;color:#f5f7fc;background:rgba(12,15,22,.68);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.finishes .timber-badge i{width:7px;height:7px;border-radius:50%;background:#c2dcff;box-shadow:0 0 8px rgba(156,196,255,.7);display:block}
+.finishes .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px}
+.finishes .swatches button{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:9px 9px 11px;border-radius:16px;text-align:left;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px .5px rgba(255,255,255,.08);opacity:1!important;color:rgba(218,224,238,.86);transition:transform .24s cubic-bezier(.22,1,.36,1),background .24s ease,border-color .24s ease,box-shadow .24s ease}
+.finishes .swatches button::before{display:none!important;content:none!important}
+.finishes .swatches button:hover{transform:translateY(-2px);background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.24);color:#fff}
+.finishes .swatches button[aria-pressed=true]{background:linear-gradient(155deg,rgba(255,255,255,.12) 0%,rgba(28,35,48,.78) 54%,rgba(14,18,26,.92) 100%);border-color:rgba(176,210,255,.62);color:#fff;transform:translateY(-2px);box-shadow:inset 0 1px .8px rgba(226,238,255,.34),0 14px 30px -10px rgba(0,0,0,.68),0 0 22px -8px rgba(94,158,255,.35)}
+.finishes .sw-chip{position:relative;display:block;width:100%;aspect-ratio:16 / 9;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0c0f14}
+.finishes .sw-chip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .36s cubic-bezier(.22,1,.36,1)}
+.finishes .swatches button:hover .sw-chip img,.finishes .swatches button[aria-pressed=true] .sw-chip img{transform:scale(1.06)}
+.finishes .sw-chk{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(14,22,36,.84);border:1px solid rgba(176,210,255,.64);color:#cfe4ff;opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .24s cubic-bezier(.22,1.3,.36,1)}
+.finishes .sw-chk svg{width:11px;height:11px;stroke-width:2.6}
+.finishes .swatches button[aria-pressed=true] .sw-chk{opacity:1;transform:scale(1)}
+.finishes .sw-meta{display:flex;flex-direction:column;gap:2px;padding:0 2px}
+.finishes .sw-name{font-size:13px;font-weight:600;letter-spacing:-.012em;line-height:1.2;color:inherit}
+.finishes .sw-price{font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums;color:rgba(166,176,194,.80)}
+.finishes .swatches button[aria-pressed=true] .sw-price{color:#a8ceff}
+.finishes .finish-foot{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:13px;border-top:1px solid rgba(255,255,255,.09)}
+.finishes #woodprice{margin:0;font-size:clamp(26px,2.2vw,34px);font-weight:600;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.finishes .finish-foot p{margin:0;font-size:12.5px;color:rgba(166,176,194,.80);opacity:1}
+@media(max-width:780px){
+ .finishes .sample{padding:14px;border-radius:22px}
+ .finishes .swatches{gap:8px;margin:12px 0 12px}
+ .finishes .swatches button{padding:7px 7px 9px;border-radius:13px;gap:7px}
+ .finishes .sw-name{font-size:11.5px}
+ .finishes .sw-price{font-size:10.5px}
+ .finishes .finish-foot{flex-direction:column;gap:4px;padding-top:11px}
+}
+
 </style><body class="v0" id="top"><a class="skip" href="#choice">Skip to sample decision</a><main><section class="opening"><div class="frame"><header><a class="brand" href="#top"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>Alvermo</a><nav><a href="#choice">Lighting demo</a><a href="#build">Stories</a><a href="#workshop">Workshop</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav><div class="tools"><button id="motion" aria-label="Toggle motion">Motion on</button><button class="line" onclick="launch(0)">Try demo</button></div></header><div class="intro"><h1>Get extras<br>approved before<br><em>the panels go on.</em></h1><p>Share campervan build photos, show the new total and get your customer’s approval in one private link.</p><button class="cta" onclick="showProposal()">Try workshop demo</button> <button class="link" onclick="launch(3)">Customer view</button><div class="trial"><a href="#plans">21-day trial coming soon</a> · No card needed<br>Free setup · Then £99/month in the UK</div></div><div class="hero-stories" id="demo" aria-label="Interactive Mercedes Sprinter build stories"><div class="hs-stage" id="hsStage"><div class="hs-glow" aria-hidden="true"></div><div class="hs-guide hs-guide-1" aria-hidden="true"></div><div class="hs-guide hs-guide-2" aria-hidden="true"></div></div><button type="button" class="hs-event" id="hsEvent" data-kind="default"><i class="hs-event-dot" aria-hidden="true"></i><span class="hs-event-text" id="hsEventText">Build update published · Bay 04</span><span class="hs-event-arrow" aria-hidden="true">›</span></button><span class="hs-hint">Tap any story to inspect stage</span></div><div class="base"><a href="#build">Explore the project story</a></div></div></section>
 <section class="block live" id="publish"><div><small>Workshop demo</small><h2>One update.<br>Three answers.</h2><p>The bench frame is in. The wiring’s tucked away. The trim comes next. Show your customer in one post.</p><div class="sender"><div class="strip"><img data-src="6" alt="Bench frame"><img data-src="7" alt="Wiring"><img data-src="11" alt="Oak sample"></div><button class="cta" id="sendLive">Publish update</button><span>Sample project</span></div></div>
 <div class="receiver"><div class="inbox"><div>How’s our Sprinter coming along?</div><div>Where’s the fuse panel?</div><div>Can we see the oak finish?</div></div>
 <div class="handset"><div class="heads"><img data-src="6" alt=""><b>Atlas Workshop<br><span id="percent" aria-live="polite">50% built</span></b></div><div class="track"></div><div class="incoming"><img data-src="6" alt="Oak bench"><img data-src="7" alt="Fuses"><img data-src="11" alt="Oak sample"></div><div class="reply">♥ &nbsp; Love the oak!</div><button onclick="story(0)" class="link">Open story</button></div></div></section><section id="build" class="block"><div><small>Private build stories</small><h2>“Any news on<br>our Sprinter?”</h2><p>Give customers a reason to open their build link before they reach for the phone. A photo and a short note show what changed this week.</p><button class="cta" onclick="launch('story')">Watch the build</button></div><div class="prints"><button onclick="story(0)"><img data-src="6" alt=""><span>▶ &nbsp; Joinery</span></button><button onclick="story(2)"><img data-src="7" alt=""><span>▶ &nbsp; Wiring</span></button><button onclick="story(4)"><img data-src="8" alt=""><span>▶ &nbsp; First trip</span></button></div></section>
-<section class="block compare"><div><small>Before &amp; after</small><h2>Show what the<br>walls will hide.</h2><p>Once the panels go up, the craftsmanship behind them disappears from view. With Alvermo, your customers can revisit photographs of every stage and see the care that went into their build.</p></div><div class="xray-wrap"><div class="pair" tabindex="0" role="application" aria-label="Interactive before and after inspection lens. Use arrow keys to move the lens or Space to switch between full before and lens view."><img id="end" alt="Sprinter with oak panels and cream seats"><img id="start" alt="Bare metal frame, thermal insulation and wiring before panels"><i class="lens-ring" aria-hidden="true"></i><div class="lens-hit" aria-hidden="true"></div></div><div class="xray-bar"><span class="xray-hint"><span class="h-desk">Move the lens to explore an earlier stage.</span><span class="h-mob">Drag the lens to explore an earlier stage.</span></span><button type="button" class="xray-toggle" aria-pressed="false">View full before</button></div></div></section>
 
-<section class="block finishes"><div><small>Sample finish options</small><h2>Which one feels<br>like yours?</h2><p>Let customers compare the grain and price before your team orders the timber.</p></div><div class="sample"><div class="timber"><img data-src="11" alt="Natural oak"><img data-src="12" alt="American walnut"><img data-src="13" alt="Smoked oak"></div><div class="swatches"><button>Natural oak</button><button>American walnut</button><button>Smoked oak</button></div><output id="woodprice"></output><p>Preview only · Your quote stays the same</p></div></section><section class="choice block" id="choice"><div><small>Customer view · Optional extra</small><h2>Let them see what they could have.</h2><p id="reason"></p><button class="link" onclick="launch(3)">View on the customer link</button></div><div class="receipt"><button class="lamp" onclick="light(!lit)" aria-pressed="false"><img data-src="9" alt="Oak lounge at dusk"><img data-src="10" alt=""><span>Preview lighting</span></button><div class="option"><img alt="Installation detail"><b id="option"></b></div><div id="cost"></div><div class="decisions"><button class="cta" onclick="decide(true)">Add for £180</button><button class="link" onclick="decide(false)">Keep original quote</button></div><div class="result" aria-live="polite"></div><a class="link" href="#workshop">See the workshop view</a></div></section>
-<section class="block numbers"><div><small>Sample calculation</small><h2>What would those extras add up to?</h2><p>Enter the number and price of extras you expect customers to approve each month.</p></div><div class="sample" id="calc"><label>Approved extras per month <b></b><input type="range" min="1" max="15" value="1"></label><label>Average extra price <b></b><input type="range" min="100" max="4000" step="20" value="180"></label><output id="annual"></output><div id="calc-formula" style="font-size:14px;color:#d6c6b2;margin:2px 0 12px"></div><p>Example only. Approved amounts are not payments or profit. This is not a forecast of sales from Alvermo.</p></div></section><section class="work" id="workshop"><div><small>Workshop view</small><h2>Every decision. <br>One place.</h2><p>When it’s time to invoice, the agreed price sits right beside the customer’s decision. No digging through old messages.</p></div><div class="desk"><div class="signal" aria-hidden="true"><img data-src="10" alt=""><strong></strong></div><div class="row"><b>Atlas Workshop</b><span class="ws-demo-pill">Workshop overview · Demo</span></div><div class="bar"><button onclick="panel(0)">Decisions</button><button onclick="panel(1)">Updates</button><button onclick="panel(2)">Messages</button></div><div id="panel"></div><div class="row"><button class="link" onclick="launch(0)">Customer view</button><button class="link" onclick="reset()">Reset project</button></div></div></section>
+
+<section class="block finishes"><div><small>Sample finish options</small><h2>Which one feels<br>like yours?</h2><p>Let customers compare the grain and price before your team orders the timber.</p></div><div class="sample"><div class="timber"><img data-src="11" alt="Natural oak"><img data-src="12" alt="American walnut"><img data-src="13" alt="Smoked oak"><span class="timber-badge"><i aria-hidden="true"></i><span id="woodLabel">Natural oak</span></span></div><div class="swatches" role="group" aria-label="Timber finish options"><button type="button"><span class="sw-chip"><img data-src="11" alt=""><span class="sw-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="sw-meta"><span class="sw-name">Natural oak</span><span class="sw-price">Included</span></span></button><button type="button"><span class="sw-chip"><img data-src="12" alt=""><span class="sw-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="sw-meta"><span class="sw-name">American walnut</span><span class="sw-price">+£480</span></span></button><button type="button"><span class="sw-chip"><img data-src="13" alt=""><span class="sw-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="sw-meta"><span class="sw-name">Smoked oak</span><span class="sw-price">+£320</span></span></button></div><div class="finish-foot"><output id="woodprice"></output><p>Preview only · Your quote stays the same</p></div></div></section><section class="choice block" id="choice"><div><small>Customer view · Optional extra</small><h2>Let them see what they could have.</h2><p id="reason"></p><button class="link" onclick="launch(3)">View on the customer link</button></div><div class="receipt"><button class="lamp" onclick="light(!lit)" aria-pressed="false"><img data-src="9" alt="Oak lounge at dusk"><img data-src="10" alt=""><span>Preview lighting</span></button><div class="option"><img alt="Installation detail"><b id="option"></b></div><div id="cost"></div><div class="decisions"><button class="cta" onclick="decide(true)">Add for £180</button><button class="link" onclick="decide(false)">Keep original quote</button></div><div class="result" aria-live="polite"></div><a class="link" href="#workshop">See the workshop view</a></div></section>
+<section class="block ex-section" id="extrasStory" data-mode="chat" aria-labelledby="exHeading">
+<div class="ex-copy">
+  <div class="ex-copy-stack">
+    <div class="ex-copy-state ex-copy-chat">
+      <small class="ex-eyebrow">Optional extras</small>
+      <h2 class="ex-title" id="exHeading">Would you send<br><em>the fourth<br>message?</em></h2>
+      <p class="ex-desc">Every upgrade could make the build better. But asking your customer to spend more, again and again, can feel uncomfortable.</p>
+      <button type="button" class="cta ex-primary-cta" id="exPrimaryBtn"><span>See the Alvermo approach</span><span class="ex-arrow" aria-hidden="true">→</span></button>
+      <div class="ex-state-ind" aria-live="polite"><span class="ex-state-dots" aria-hidden="true"><i></i><i></i></span><span id="exStateLabel">1 of 2 · The fourth message</span></div>
+    </div>
+    <div class="ex-copy-state ex-copy-portal">
+      <small class="ex-eyebrow">The Alvermo approach</small>
+      <h2 class="ex-title">Let customers<br><em>discover what’s possible.</em></h2>
+      <p class="ex-desc">Give customers the opportunity to explore relevant extras as their build progresses. They can see the benefits, understand the cost and decide in their own time.</p>
+      <div class="ex-pillars" aria-label="Approach principles">
+        <div class="ex-pillar"><span class="ex-pillar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="ex-pillar-txt"><b>Right time</b><span>Relevant options as the build progresses.</span></div></div>
+        <div class="ex-pillar"><span class="ex-pillar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg></span><div class="ex-pillar-txt"><b>Clear value</b><span>Photos, benefits and transparent pricing.</span></div></div>
+        <div class="ex-pillar"><span class="ex-pillar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div class="ex-pillar-txt"><b>Their choice</b><span>Customers decide in their own time.</span></div></div>
+      </div>
+      <div class="ex-culmination ex-culmination-desk" id="exCulmDesk" aria-live="polite"><div><div class="ex-culmination-inner"><p class="ex-culmination-line">Sometimes, the next message <em>comes from them.</em></p></div></div></div>
+      <div class="ex-portal-actions">
+        <button type="button" class="ex-back-btn" id="exBackBtn"><span aria-hidden="true">←</span><span>View the conversation</span></button>
+        <button type="button" class="ex-replay-btn" id="exReplayBtn" hidden>Replay scenario</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ex-stage" id="exStage">
+  <div class="ex-pane ex-pane-chat" id="exPaneChat" aria-label="Sample message thread with customer">
+    <div class="ex-glass-card ex-chat-card">
+      <div class="ex-chat-head">
+        <div class="ex-head-id">
+          <span class="ex-sprinter-av"><img data-src="0" alt="Mercedes Sprinter sample build"></span>
+          <div class="ex-head-meta"><b>James Wilson</b><span>Mercedes Sprinter · Sample build</span></div>
+        </div>
+        <span class="ex-demo-pill">Sample project</span>
+      </div>
+      <div class="ex-thread" id="exThread">
+        <div class="ex-msg-row" data-ex-msg="0">
+          <span class="ex-msg-date">3 March</span>
+          <div class="ex-msg-bubble">Hi James, would you like to upgrade the insulation? It would be an extra £350.</div>
+          <span class="ex-msg-meta">Sent</span>
+        </div>
+        <div class="ex-msg-row" data-ex-msg="1">
+          <span class="ex-msg-date">13 March</span>
+          <div class="ex-msg-bubble">We could also fit two additional USB-C sockets for £95. Interested?</div>
+          <span class="ex-msg-meta">Sent</span>
+        </div>
+        <div class="ex-msg-row" data-ex-msg="2">
+          <span class="ex-msg-date">25 March</span>
+          <div class="ex-msg-bubble">Would you like the American walnut finish? That would add £480.</div>
+          <span class="ex-msg-meta">Sent</span>
+        </div>
+      </div>
+      <div class="ex-composer-wrap" data-ex-msg="3">
+        <div class="ex-composer-meta"><span>4 April</span><span class="ex-draft-pill">Unsent draft</span></div>
+        <div class="ex-composer" aria-label="Unsent fourth message draft">
+          <div class="ex-draft-text"><span id="exDraftText"></span><i class="ex-caret" aria-hidden="true"></i></div>
+          <span class="ex-send-ind" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-pane ex-pane-portal" id="exPanePortal" aria-label="Alvermo Stories customer exploration demo">
+    <div class="ex-glass-card ex-portal-card">
+      <div class="ex-portal-head">
+        <div class="ex-head-id">
+          <span class="ex-aw-av" aria-hidden="true">AW</span>
+          <div class="ex-head-meta"><b>Atlas Workshop</b><span>Mercedes Sprinter · James Wilson</span></div>
+        </div>
+        <span class="ex-demo-pill">Demo</span>
+      </div>
+
+      <div class="ex-stories" id="exStories" role="group" aria-label="Optional upgrades by build stage"></div>
+
+      <div class="ex-upgrade-shell" id="exUpgradeShell">
+        <article class="ex-upgrade-card" id="exUpgradeCard" aria-live="polite">
+          <div class="ex-up-media">
+            <img id="exUpImg" src="" alt="">
+            <span class="ex-up-tag" id="exUpTag"></span>
+          </div>
+          <div class="ex-up-body">
+            <div class="ex-up-top">
+              <h3 id="exUpTitle"></h3>
+              <span class="ex-up-price" id="exUpPrice"></span>
+            </div>
+            <p class="ex-up-desc" id="exUpDesc"></p>
+            <div class="ex-up-foot">
+              <button type="button" class="ex-quote-btn" id="exQuoteBtn"><span>Request a quote</span></button>
+              <span class="ex-up-note">Enquiry only · Total unchanged</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="ex-notif-slot" id="exNotifSlot" aria-live="polite">
+          <div>
+            <div class="ex-notif" id="exNotif">
+              <div class="ex-notif-top">
+                <span class="ex-notif-kicker"><i class="ex-notif-dot" aria-hidden="true"></i>New customer request</span>
+                <span class="ex-notif-meta">Workshop inbox · Demo</span>
+              </div>
+              <div class="ex-notif-main" id="exNotifMain"></div>
+              <div class="ex-notif-actions">
+                <span class="ex-notif-price" id="exNotifPrice"></span>
+                <button type="button" class="ex-notif-review" id="exNotifReviewBtn" aria-expanded="false">Review request <span aria-hidden="true">›</span></button>
+              </div>
+              <div class="ex-notif-detail" id="exNotifDetail">
+                <div>
+                  <div class="ex-notif-detail-inner" id="exNotifDetailText"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-culmination ex-culmination-mob" id="exCulmMob" aria-hidden="true"><div><div class="ex-culmination-inner"><p class="ex-culmination-line">Sometimes, the next message <em>comes from them.</em></p></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-morph-layer" id="exMorphLayer" aria-hidden="true"></div>
+</div>
+
+</section>
+<section class="ex-research-section" id="research" aria-labelledby="exResHeading">
+<div class="ex-res-wrap">
+  <div class="ex-res-top">
+    <div>
+      <span class="ex-res-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg>Peer-reviewed research · 3 studies</span>
+      <h2 class="ex-res-heading" id="exResHeading">Why less pressure<br><em>works better.</em></h2>
+    </div>
+    <p class="ex-res-lead">Research suggests that the relevance of an offer and the way it’s presented can influence customer satisfaction and trust.</p>
+  </div>
+
+  <div class="ex-studies">
+    <article class="ex-study">
+      <div class="ex-study-head">
+        <span class="ex-study-kicker">01 · Relevance matters</span>
+        <span class="ex-study-year">2016</span>
+      </div>
+      <div class="ex-viz-stage" aria-hidden="true">
+        <svg viewBox="0 0 260 90">
+          <g opacity=".45">
+            <circle cx="52" cy="40" r="22" stroke="rgba(255,255,255,.26)" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+            <circle cx="43" cy="31" r="3" fill="rgba(255,255,255,.38)"/>
+            <circle cx="64" cy="48" r="2.6" fill="rgba(255,255,255,.30)"/>
+            <circle cx="47" cy="52" r="2.2" fill="rgba(255,255,255,.24)"/>
+            <text x="52" y="79" text-anchor="middle" class="ex-viz-lbl">Off-stage</text>
+          </g>
+          <path d="M98 40h46" stroke="rgba(160,192,245,.32)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M139 35l6 5-6 5" stroke="rgba(160,192,245,.55)" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="ex-viz-pulse">
+            <circle cx="198" cy="40" r="27" stroke="rgba(147,192,255,.24)" stroke-width="1.2" fill="rgba(94,158,255,.05)"/>
+            <circle cx="198" cy="40" r="17" stroke="rgba(147,192,255,.52)" stroke-width="1.4" fill="rgba(94,158,255,.08)"/>
+            <circle cx="198" cy="40" r="6" fill="#a8ceff"/>
+            <text x="198" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">In context</text>
+          </g>
+        </svg>
+      </div>
+      <h3>Irrelevant offers lower satisfaction.</h3>
+      <p class="ex-study-summary">Three experiments found that poorly matched extras reduced customer satisfaction — while highly relevant offers were received far more favourably.</p>
+      <div class="ex-study-foot">
+        <div class="ex-study-meta">Journal of Service Theory and Practice · 2016</div>
+        <div class="ex-study-actions">
+          <a href="https://doi.org/10.1108/JSTP-10-2014-0232" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="ex-cite">
+          <summary>Paper title</summary>
+          <p class="ex-cite-title">Prompting additional purchases while providing service: does it offend the customer?</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="ex-study">
+      <div class="ex-study-head">
+        <span class="ex-study-kicker">02 · Trust &amp; pressure</span>
+        <span class="ex-study-year">2016</span>
+      </div>
+      <div class="ex-viz-stage" aria-hidden="true">
+        <svg viewBox="0 0 260 90">
+          <line x1="20" y1="66" x2="240" y2="66" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <path d="M24 38 C76 42, 148 52, 228 62" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+          <text x="228" y="79" text-anchor="end" class="ex-viz-lbl">Sales pressure</text>
+          <g class="ex-viz-pulse">
+            <path d="M24 50 C86 48, 146 34, 226 22" stroke="#9cc4ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="226" cy="22" r="9" fill="rgba(94,158,255,.18)"/>
+            <circle cx="226" cy="22" r="4" fill="#c2dcff"/>
+            <text x="24" y="21" text-anchor="start" class="ex-viz-lbl is-hi">Helpful guidance</text>
+          </g>
+        </svg>
+      </div>
+      <h3>Sales pressure erodes trust.</h3>
+      <p class="ex-study-summary">Aggressive sales pressure was linked with lower customer satisfaction and trust — whereas helpful guidance avoided that negative pattern.</p>
+      <div class="ex-study-foot">
+        <div class="ex-study-meta">Journal of the Academy of Marketing Science · 2016</div>
+        <div class="ex-study-actions">
+          <a href="https://doi.org/10.1007/s11747-015-0468-z" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="ex-cite">
+          <summary>Paper title</summary>
+          <p class="ex-cite-title">An offer you can’t refuse: consumer perceptions of sales pressure</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="ex-study">
+      <div class="ex-study-head">
+        <span class="ex-study-kicker">03 · Freedom to decide</span>
+        <span class="ex-study-year">2025</span>
+      </div>
+      <div class="ex-viz-stage" aria-hidden="true">
+        <svg viewBox="0 0 260 90">
+          <g class="ex-viz-pulse">
+            <circle cx="62" cy="42" r="17" stroke="rgba(147,192,255,.45)" stroke-width="1.3" fill="rgba(94,158,255,.08)"/>
+            <circle cx="62" cy="42" r="6" fill="#b4d4ff"/>
+            <path d="M88 30a24 24 0 0 1 0 24" stroke="rgba(156,196,255,.70)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M104 22a36 36 0 0 1 0 40" stroke="rgba(156,196,255,.42)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M120 15a48 48 0 0 1 0 54" stroke="rgba(156,196,255,.22)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <circle cx="176" cy="24" r="4" fill="rgba(194,220,255,.78)"/>
+            <circle cx="204" cy="42" r="4.5" fill="#9cc4ff"/>
+            <circle cx="176" cy="60" r="4" fill="rgba(194,220,255,.65)"/>
+            <path d="M144 34l24-8M148 42h46M144 50l24 8" stroke="rgba(156,196,255,.28)" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <text x="62" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">Agency</text>
+          <text x="192" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">Word of mouth</text>
+        </svg>
+      </div>
+      <h3>Freedom to decide sparks referrals.</h3>
+      <p class="ex-study-summary">Across five experiments, encouraging customers to consider their options strengthened their sense of control and supported positive word of mouth.</p>
+      <div class="ex-study-foot">
+        <div class="ex-study-meta">Psychology &amp; Marketing · 2025</div>
+        <div class="ex-study-actions">
+          <a href="https://doi.org/10.1002/mar.70019" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="ex-cite">
+          <summary>Paper title</summary>
+          <p class="ex-cite-title">When Less Pressure Leads to More Talk: Sales Tactics and Word-of-Mouth</p>
+        </details>
+      </div>
+    </article>
+  </div>
+
+  <div class="ex-res-footer">
+    <p class="ex-res-disclaimer">These studies explore consumer behaviour in different settings. Alvermo’s impact on workshop revenue has yet to be measured.</p>
+    <a href="#calculator" class="ex-res-next">Estimate annual value <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+</section>
+<section class="block numbers" id="calculator"><div><small>Sample calculation</small><h2>What could one more extra be worth?</h2><p>Explore what additional approved extras could add up to over a year.</p></div><div class="sample" id="calc"><label>Additional extras per month <b></b><input type="range" min="1" max="15" value="1"></label><label>Average extra price <b></b><input type="range" min="100" max="4000" step="20" value="180"></label><span class="calc-annual-label">Annual value</span><output id="annual"></output><div id="calc-formula"></div><div id="calc-sub" aria-live="polite"></div><p class="calc-note">Illustrative calculation only. Approved extras are not payments or profit. Results depend on customer decisions, materials and labour costs.</p></div></section><section class="work" id="workshop"><div><small>Workshop view</small><h2>Every decision. <br>One place.</h2><p>When it’s time to invoice, the agreed price sits right beside the customer’s decision. No digging through old messages.</p></div><div class="desk"><div class="signal" aria-hidden="true"><img data-src="10" alt=""><strong></strong></div><div class="row"><b>Atlas Workshop</b><span class="ws-demo-pill">Workshop overview · Demo</span></div><div class="bar"><button onclick="panel(0)">Decisions</button><button onclick="panel(1)">Updates</button><button onclick="panel(2)">Messages</button></div><div id="panel"></div><div class="row"><button class="link" onclick="launch(0)">Customer view</button><button class="link" onclick="reset()">Reset project</button></div></div></section>
 
 <section class="block voyage" id="handover"><div><small>Handover</small><h2>From the workshop<br>to <em>the first night.</em></h2><p>Before you archive a build, review the photos and agreed extras with your customer while the build link is active.</p><button class="line" onclick="launch(4)" id="review"></button></div>
 <div class="album"><div class="album-ambient" aria-hidden="true"><i class="amb-work"></i><i class="amb-trip"></i><i class="amb-night"></i><i class="amb-warm"></i></div><div class="land"><img data-src="0" alt="Final checks in the workshop"><img data-src="3" alt="First trip to the coast"><img id="night" data-src="9" alt="The cabin at dusk"></div>
@@ -1694,7 +2376,7 @@ function choose(j){
  if(window.STORY_PORTRAIT){const _pb=all('#build .prints button img');if(_pb[0]&&window.STORY_PORTRAIT[0])_pb[0].src=window.STORY_PORTRAIT[0];if(_pb[2]&&window.STORY_PORTRAIT[4])_pb[2].src=window.STORY_PORTRAIT[4];}
  // Hero circular Stories photos managed by HERO_STORY_PROJECT
 
- $('#start').src=asset(5);$('#end').src=asset(1)
+ if($('#start'))$('#start').src=asset(5);if($('#end'))$('#end').src=asset(1)
  source('.option img',j?7:13);
  $('#reason').textContent=d[8];$('#option').textContent=d[3]
  render(0);sync();scrollFX()
@@ -2051,7 +2733,7 @@ if(variant===1){
  el.onpointerup=e=>{if(Math.abs(e.clientX-startX)>32){dragged=true;flip()}}
  el.onclick=()=>{if(!dragged)launch(0);dragged=false}
 }
-function setMotion(){document.body.classList.toggle('calm',calm);$('#motion').textContent=calm?'Motion off':'Motion on';$('#motion').setAttribute('aria-pressed',!calm);if(typeof window.syncHeroStoriesMotion==='function')window.syncHeroStoriesMotion();if(typeof window.syncHandoverAmbient==='function')window.syncHandoverAmbient();scrollFX()}
+function setMotion(){document.body.classList.toggle('calm',calm);$('#motion').textContent=calm?'Motion off':'Motion on';$('#motion').setAttribute('aria-pressed',!calm);if(typeof window.syncHeroStoriesMotion==='function')window.syncHeroStoriesMotion();if(typeof window.syncHandoverAmbient==='function')window.syncHandoverAmbient();if(typeof window.syncExtrasStoryMotion==='function')window.syncExtrasStoryMotion();scrollFX()}
 $('#motion').onclick=()=>{calm=!calm;setMotion()}
 const clamp=x=>Math.min(1,Math.max(0,x))
 let tick=0
@@ -2336,13 +3018,39 @@ async function sendPhotos(){
 }
 $('#sendLive').onclick=sendPhotos
 const woods=all('.swatches button')
-woods.forEach((b,j)=>b.onclick=()=>{woods.forEach((t,k)=>t.setAttribute('aria-pressed',j===k));all('.timber img').forEach((el,k)=>el.style.opacity=j===k?1:0);$('#woodprice').textContent=['Included','+£480','+£320'][j]})
+woods.forEach((b,j)=>b.onclick=()=>{woods.forEach((t,k)=>t.setAttribute('aria-pressed',j===k));all('.timber img').forEach((el,k)=>{el.style.opacity=j===k?1:0;el.classList.toggle('is-active',j===k)});$('#woodprice').textContent=['Included','+£480','+£320'][j];const wl=$('#woodLabel');if(wl)wl.textContent=['Natural oak','American walnut','Smoked oak'][j]})
 woods[0].click()
 const controls=all('#calc input')
-function calculate(){const [count,price]=controls,n=+count.value,p=+price.value;count.previousElementSibling.textContent=n+(n===1?' extra':' extras');price.previousElementSibling.textContent=money(p);$('#annual').textContent=money(12*n*p);$('#calc-formula').textContent=n+(n===1?' extra':' extras')+' × '+money(p)+' × 12 months'}
-controls.forEach(el=>el.oninput=calculate);calculate()
 const workshopCatalog={"trialDays":21,"setupMinor":0,"UK":{"currency":"GBP","symbol":"£","monthly":9900,"sixMonths":41900},"US":{"currency":"USD","symbol":"$","monthly":14900,"sixMonths":62900}}
+let calcInitialized=false
+function formatCalcMoney(val,region){
+ const reg=region==='US'?'US':'UK'
+ const {symbol}=workshopCatalog[reg]
+ return symbol+Math.round(val).toLocaleString(reg==='US'?'en-US':'en-GB')
+}
+function calculate(){
+ if(!calcInitialized)return
+ const [count,price]=controls,n=+count.value,p=+price.value
+ const marketEl=$('#market')
+ const region=marketEl?marketEl.value:'UK'
+ const annual=12*n*p
+ const unit=n===1?'extra':'extras'
+ count.previousElementSibling.textContent=n+' '+unit
+ price.previousElementSibling.textContent=formatCalcMoney(p,region)
+ $('#annual').textContent=formatCalcMoney(annual,region)
+ $('#calc-formula').textContent=n+' '+unit+' × '+formatCalcMoney(p,region)+' × 12 months = '+formatCalcMoney(annual,region)
+ const subEl=$('#calc-sub')
+ if(subEl){
+  const cat=workshopCatalog[region==='US'?'US':'UK']
+  const mVal=cat.monthly/100,sVal=cat.sixMonths/100
+  subEl.textContent=sixSelected
+   ?'Alvermo subscription · '+formatCalcMoney(sVal,region)+' per 6 months · '+formatCalcMoney(sVal*2,region)+' over 12 months'
+   :'Alvermo subscription · '+formatCalcMoney(mVal,region)+'/month · '+formatCalcMoney(mVal*12,region)+' over 12 months'
+ }
+}
+controls.forEach(el=>el.oninput=calculate)
 let plan, sixSelected=false
+calcInitialized=true
 function renderWorkshopPlan(){
  const region=$('#market').value
 
@@ -2357,7 +3065,7 @@ function renderWorkshopPlan(){
  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(Boolean(k)===sixSelected)))
  plan=region+' '+(sixSelected?'six months ('+money(sixMonths)+' upfront)':'monthly ('+money(monthly)+' per month)')
  $('#terms').innerHTML=sixSelected?money(sixMonths)+' upfront for six months. <strong>Save '+money(saved)+'</strong> compared with six monthly payments.':money(monthly)+' per month. Switch to six months to <strong>save '+money(saved)+'</strong>.'
-
+ calculate()
 }
 all('.tariffs button').forEach((el,i)=>el.onclick=()=>{sixSelected=Boolean(i);renderWorkshopPlan()})
 $('#market').onchange=renderWorkshopPlan
@@ -3447,6 +4155,450 @@ window.AlvermoSignature=(()=>{
  nextStageBtn?.addEventListener('click',()=>setOpen((activeVisualIdx+1)%items.length));
  mobMQ.addEventListener('change',()=>mountVisual(openIdx>=0?openIdx:activeVisualIdx,true));
  mountVisual(0,true);
+})();
+
+
+/* === Isolated Commercial Storytelling: The Fourth Message -> Alvermo Stories === */
+(()=>{
+ const section=$('#extrasStory');
+ if(!section)return;
+ const stage=$('#exStage'),paneChat=$('#exPaneChat'),panePortal=$('#exPanePortal'),morphLayer=$('#exMorphLayer');
+ const primaryBtn=$('#exPrimaryBtn'),backBtn=$('#exBackBtn'),replayBtn=$('#exReplayBtn');
+ const stateLabel=$('#exStateLabel');
+ const msgRows=[0,1,2].map(i=>section.querySelector('[data-ex-msg="'+i+'"]'));
+ const composerWrap=section.querySelector('[data-ex-msg="3"]');
+ const draftTextEl=$('#exDraftText');
+ const storiesWrap=$('#exStories');
+ const upgradeShell=$('#exUpgradeShell'),upgradeCard=$('#exUpgradeCard');
+ const upImg=$('#exUpImg'),upTag=$('#exUpTag'),upTitle=$('#exUpTitle'),upPrice=$('#exUpPrice'),upDesc=$('#exUpDesc');
+ const quoteBtn=$('#exQuoteBtn');
+ const notifSlot=$('#exNotifSlot'),notifMain=$('#exNotifMain'),notifPrice=$('#exNotifPrice'),notifReviewBtn=$('#exNotifReviewBtn'),notifDetail=$('#exNotifDetail'),notifDetailText=$('#exNotifDetailText');
+
+
+ const DRAFT_FULL='Hi James, one more thing… Would you like to add dimmable lighting for £180?';
+ const DRAFT_PAUSE_AT='Hi James, one more thing… '.length;
+ const CHECK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+ const OFFERS=[
+  {
+   id:'insulation',
+   label:'Insulation',
+   title:'Premium insulation',
+   price:350,
+   tag:'Stage 01 · Before panels',
+   assetIndex:5,
+   alt:'Exposed Sprinter interior shell prepared for insulation upgrades',
+   objectPos:'50% 44%',
+   desc:'Add extra insulation behind the wall panels to help keep the interior comfortable on colder trips.',
+   subject:'premium insulation',
+   morphSnippet:'Upgrade the insulation? +£350'
+  },
+  {
+   id:'electrics',
+   label:'Electrics',
+   title:'Additional USB-C sockets',
+   price:95,
+   tag:'Stage 02 · 12V electrics',
+   assetIndex:7,
+   alt:'Mercedes Sprinter 12V fuse and electrical wiring panel',
+   objectPos:'50% 45%',
+   desc:'Charge your devices beside the bed without running cables across the van.',
+   subject:'additional USB-C sockets',
+   morphSnippet:'Two USB-C sockets · +£95'
+  },
+  {
+   id:'joinery',
+   label:'Joinery',
+   title:'American walnut finish',
+   price:480,
+   tag:'Stage 03 · Joinery',
+   assetIndex:12,
+   alt:'American walnut timber joinery drawers fitted in campervan',
+   objectPos:'50% 54%',
+   desc:'Upgrade from standard oak to a rich American walnut finish with a deeper, more distinctive grain.',
+   subject:'the American walnut finish',
+   morphSnippet:'American walnut finish · +£480'
+  },
+  {
+   id:'lighting',
+   label:'Lighting',
+   title:'Dimmable lighting',
+   price:180,
+   tag:'Stage 04 · Ceiling trim',
+   assetIndex:10,
+   alt:'Warm dimmable LED cabin lighting running along oak ceiling slats',
+   objectPos:'50% 42%',
+   desc:'Adjust the lighting from bright task light to a softer evening glow. Includes wiring, dimmer and fitting.',
+   subject:'dimmable lighting',
+   morphSnippet:'Dimmable lighting · +£180'
+  }
+ ];
+
+ let mode='chat'; // 'chat' | 'portal'
+ let selectedIdx=3; // Default to Lighting
+ let requestedIds=new Set();
+ let lastNotifIdx=null;
+ let notifOpen=false;
+ let detailOpen=false;
+ let introStarted=false,introDone=false,introTimers=[];
+ let txGen=0,txTimers=[],activeAnims=[],swapTimer=0;
+
+ // Build 4 interactive circular Stories
+ storiesWrap.innerHTML=OFFERS.map((o,idx)=>
+  '<button type="button" class="ex-story-btn" data-ex-story="'+idx+'" aria-pressed="'+(idx===selectedIdx?'true':'false')+'" aria-label="'+o.label+' — '+o.title+', +£'+o.price+'">'
+  +'<span class="ex-story-ring">'
+  +'<img src="'+asset(o.assetIndex)+'" alt="" style="object-position:'+o.objectPos+'">'
+  +'<span class="ex-story-badge" aria-hidden="true">'+CHECK_SVG+'</span>'
+  +'</span>'
+  +'<span class="ex-story-label">'+o.label+'</span>'
+  +'<span class="ex-story-sub">+£'+o.price+'</span>'
+  +'</button>'
+ ).join('');
+ const storyBtns=all('[data-ex-story]',storiesWrap);
+ const storyRings=storyBtns.map(b=>b.querySelector('.ex-story-ring'));
+
+ function clearIntroTimers(){
+  introTimers.forEach(t=>clearTimeout(t));
+  introTimers=[];
+ }
+ function clearTx(){
+  txTimers.forEach(t=>clearTimeout(t));
+  txTimers=[];
+  activeAnims.forEach(a=>{try{a.cancel()}catch{}});
+  activeAnims=[];
+  morphLayer.innerHTML='';
+  section.classList.remove('is-morphing','morph-settle');
+ }
+
+ function completeIntroImmediate(){
+  clearIntroTimers();
+  introStarted=true;introDone=true;
+  section.classList.add('intro-started');
+  msgRows.forEach(el=>el&&el.classList.add('is-shown'));
+  composerWrap?.classList.add('is-shown');
+  draftTextEl.textContent=DRAFT_FULL;
+  primaryBtn.classList.add('is-ready-cue');
+ }
+
+ function playIntroOnce(){
+  if(introStarted)return;
+  introStarted=true;
+  section.classList.add('intro-started');
+  if(calm){
+   completeIntroImmediate();
+   return;
+  }
+  const schedule=(fn,ms)=>{const id=setTimeout(()=>{if(!introDone&&mode==='chat')fn()},ms);introTimers.push(id)};
+  schedule(()=>msgRows[0]?.classList.add('is-shown'),240);
+  schedule(()=>msgRows[1]?.classList.add('is-shown'),760);
+  schedule(()=>msgRows[2]?.classList.add('is-shown'),1280);
+  schedule(()=>{
+   composerWrap?.classList.add('is-shown');
+   let cursor=0;
+   const typeNext=()=>{
+    if(introDone||mode!=='chat')return;
+    if(cursor>=DRAFT_FULL.length){
+     introDone=true;
+     primaryBtn.classList.add('is-ready-cue');
+     return;
+    }
+    const step=cursor<DRAFT_PAUSE_AT?2:3;
+    cursor=Math.min(DRAFT_FULL.length,cursor+step);
+    draftTextEl.textContent=DRAFT_FULL.slice(0,cursor);
+    const delay=cursor===DRAFT_PAUSE_AT?220:(cursor>=DRAFT_PAUSE_AT-2&&cursor<DRAFT_PAUSE_AT?52:34);
+    const id=setTimeout(typeNext,delay);
+    introTimers.push(id);
+   };
+   typeNext();
+  },1820);
+ }
+
+ function syncAriaAndLabels(){
+  section.dataset.mode=mode;
+  paneChat.setAttribute('aria-hidden',String(mode!=='chat'));
+  panePortal.setAttribute('aria-hidden',String(mode!=='portal'));
+  if(stateLabel)stateLabel.textContent=mode==='chat'?'1 of 2 · The fourth message':'2 of 2 · The Alvermo approach';
+  const hasReq=requestedIds.size>0;
+  section.classList.toggle('has-request',hasReq);
+  upgradeShell.classList.toggle('is-settled',hasReq&&notifOpen);
+  if(replayBtn)replayBtn.hidden=!hasReq;
+ }
+
+ function renderOfferCard(idx,animateSwap){
+  const o=OFFERS[idx];
+  const isReq=requestedIds.has(o.id);
+  storyBtns.forEach((b,k)=>{
+   b.setAttribute('aria-pressed',String(k===idx));
+   b.dataset.requested=String(requestedIds.has(OFFERS[k].id));
+  });
+  const apply=()=>{
+   upImg.src=asset(o.assetIndex);
+   upImg.alt=o.alt;
+   upImg.style.objectPosition=o.objectPos;
+   upTag.textContent=o.tag;
+   upTitle.textContent=o.title;
+   upPrice.textContent='+£'+o.price;
+   upDesc.textContent=o.desc;
+   quoteBtn.disabled=isReq;
+   quoteBtn.innerHTML=isReq?CHECK_SVG+'<span>Requested</span>':'<span>Request a quote</span>';
+   quoteBtn.setAttribute('aria-label',isReq?o.title+' quote requested':'Request a quote for '+o.title+' (+£'+o.price+')');
+  };
+  clearTimeout(swapTimer);
+  if(!animateSwap||calm){
+   upgradeCard.classList.remove('is-swapping');
+   apply();
+   return;
+  }
+  upgradeCard.classList.add('is-swapping');
+  swapTimer=setTimeout(()=>{
+   apply();
+   upgradeCard.classList.remove('is-swapping');
+  },135);
+ }
+
+ function renderNotification(){
+  if(lastNotifIdx===null||!notifOpen){
+   notifSlot.classList.remove('is-open');
+   notifDetail.classList.remove('is-open');
+   notifReviewBtn.setAttribute('aria-expanded','false');
+   return;
+  }
+  const o=OFFERS[lastNotifIdx];
+  notifMain.textContent='James is interested in '+o.subject+'.';
+  notifPrice.textContent='+£'+o.price;
+  notifDetailText.innerHTML='“Could you send a quote for '+o.subject+' (+£'+o.price+')?”<em>Sample enquiry only — project total stays unchanged until formally approved.</em>';
+  notifDetail.classList.toggle('is-open',detailOpen);
+  notifReviewBtn.setAttribute('aria-expanded',String(detailOpen));
+  notifSlot.classList.add('is-open');
+ }
+
+ function scrollMobileIntoViewIfNeeded(){
+  if(window.innerWidth>860)return;
+  const r=stage.getBoundingClientRect();
+  if(r.top<12||r.bottom>window.innerHeight+40){
+   const topOffset=Math.max(0,window.scrollY+r.top-20);
+   window.scrollTo({top:topOffset,behavior:calm?'auto':'smooth'});
+  }
+ }
+
+ function transitionToPortal(){
+  if(mode==='portal')return;
+  const myGen=++txGen;
+  completeIntroImmediate();
+  clearTx();
+
+  const stageRect=stage.getBoundingClientRect();
+  if(calm||!stageRect.width||typeof Element.prototype.animate!=='function'){
+   mode='portal';
+   syncAriaAndLabels();
+   renderOfferCard(selectedIdx,false);
+   renderNotification();
+   scrollMobileIntoViewIfNeeded();
+   return;
+  }
+
+  // Measure source message bubbles (1..3) + draft composer (4)
+  const fromNodes=[
+   msgRows[0]?.querySelector('.ex-msg-bubble'),
+   msgRows[1]?.querySelector('.ex-msg-bubble'),
+   msgRows[2]?.querySelector('.ex-msg-bubble'),
+   composerWrap?.querySelector('.ex-composer')
+  ];
+  const fromRects=fromNodes.map(n=>n?n.getBoundingClientRect():null);
+
+  // Reveal portal geometry silently behind morph layer to measure target Story circles
+  mode='portal';
+  renderOfferCard(selectedIdx,false);
+  renderNotification();
+  syncAriaAndLabels();
+  section.classList.add('is-morphing');
+  void panePortal.offsetWidth;
+  const toRects=storyRings.map(r=>r.getBoundingClientRect());
+  const curStageRect=stage.getBoundingClientRect();
+
+  if(fromRects.some(r=>!r||!r.width)||toRects.some(r=>!r||!r.width)){
+   clearTx();
+   return;
+  }
+
+  // Spawn 4 physical morph tokens bridging messages -> Stories
+  OFFERS.forEach((o,i)=>{
+   const f=fromRects[i],t=toRects[i];
+   const fx=f.left-curStageRect.left,fy=f.top-curStageRect.top;
+   const tx=t.left-curStageRect.left,ty=t.top-curStageRect.top;
+   const tok=document.createElement('div');
+   tok.className='ex-morph-token'+(i===3?' is-lighting':'');
+   tok.style.width=f.width+'px';
+   tok.style.height=f.height+'px';
+   tok.style.transform='translate3d('+fx+'px,'+fy+'px,0)';
+   tok.innerHTML='<span class="ex-mt-text">'+o.morphSnippet+'</span>'
+    +'<img class="ex-mt-img" src="'+asset(o.assetIndex)+'" alt="" style="object-position:'+o.objectPos+'">'
+    +'<span class="ex-mt-ring"></span>';
+   morphLayer.appendChild(tok);
+
+   const textEl=tok.querySelector('.ex-mt-text');
+   const imgEl=tok.querySelector('.ex-mt-img');
+   const ringEl=tok.querySelector('.ex-mt-ring');
+   const delay=i*45;
+   const dur=740;
+
+   const mainAnim=tok.animate([
+    {
+     transform:'translate3d('+fx+'px,'+fy+'px,0)',
+     width:f.width+'px',
+     height:f.height+'px',
+     borderRadius:'18px',
+     offset:0
+    },
+    {
+     transform:'translate3d('+fx+'px,'+(fy-7)+'px,0)',
+     width:Math.max(f.width*0.90,t.width)+'px',
+     height:Math.max(f.height*0.95,t.height)+'px',
+     borderRadius:'24px',
+     offset:0.18
+    },
+    {
+     transform:'translate3d('+tx+'px,'+ty+'px,0)',
+     width:t.width+'px',
+     height:t.height+'px',
+     borderRadius:'50%',
+     offset:1
+    }
+   ],{duration:dur,delay,easing:'cubic-bezier(0.22, 1, 0.36, 1)',fill:'forwards'});
+   activeAnims.push(mainAnim);
+
+   activeAnims.push(textEl.animate([
+    {opacity:1},{opacity:0}
+   ],{duration:240,delay,easing:'ease-out',fill:'forwards'}));
+
+   activeAnims.push(imgEl.animate([
+    {opacity:0,transform:'scale(1.18)'},
+    {opacity:1,transform:'scale(1)'}
+   ],{duration:420,delay:delay+150,easing:'cubic-bezier(0.22, 1, 0.36, 1)',fill:'forwards'}));
+
+   activeAnims.push(ringEl.animate([
+    {opacity:0},{opacity:1}
+   ],{duration:320,delay:delay+360,easing:'ease-out',fill:'forwards'}));
+  });
+
+  // Reveal portal chrome & upgrade card smoothly while tokens arrive
+  txTimers.push(setTimeout(()=>{
+   if(myGen!==txGen)return;
+   section.classList.add('morph-settle');
+  },620));
+
+  txTimers.push(setTimeout(()=>{
+   if(myGen!==txGen)return;
+   clearTx();
+   scrollMobileIntoViewIfNeeded();
+  },1060));
+ }
+
+ function transitionToChat(){
+  if(mode==='chat')return;
+  ++txGen;
+  clearTx();
+  completeIntroImmediate();
+  mode='chat';
+  syncAriaAndLabels();
+  scrollMobileIntoViewIfNeeded();
+ }
+
+ function selectStory(idx){
+  if(idx<0||idx>=OFFERS.length)return;
+  if(idx===selectedIdx)return;
+  selectedIdx=idx;
+  renderOfferCard(idx,true);
+  if(requestedIds.has(OFFERS[idx].id)){
+   lastNotifIdx=idx;
+   notifOpen=true;
+   detailOpen=false;
+   renderNotification();
+  }
+ }
+
+ function handleRequestQuote(){
+  const o=OFFERS[selectedIdx];
+  if(requestedIds.has(o.id))return;
+  requestedIds.add(o.id);
+  lastNotifIdx=selectedIdx;
+  notifOpen=true;
+  detailOpen=false;
+  storyBtns.forEach((b,k)=>{b.dataset.requested=String(requestedIds.has(OFFERS[k].id))});
+  quoteBtn.disabled=true;
+  quoteBtn.innerHTML=CHECK_SVG+'<span>Requested</span>';
+  quoteBtn.setAttribute('aria-label',o.title+' quote requested');
+  renderNotification();
+  syncAriaAndLabels();
+  if(window.innerWidth<=860){
+   setTimeout(()=>{
+    const r=notifSlot.getBoundingClientRect();
+    if(r.bottom>window.innerHeight-12){
+     window.scrollBy({top:Math.min(180,r.bottom-window.innerHeight+28),behavior:calm?'auto':'smooth'});
+    }
+   },calm?20:320);
+  }
+ }
+
+ function replayScenario(){
+  ++txGen;
+  clearTx();
+  requestedIds.clear();
+  lastNotifIdx=null;
+  notifOpen=false;
+  detailOpen=false;
+  selectedIdx=3;
+  renderNotification();
+  renderOfferCard(selectedIdx,false);
+  syncAriaAndLabels();
+ }
+
+ // Wire controls
+ primaryBtn.addEventListener('click',transitionToPortal);
+ backBtn.addEventListener('click',transitionToChat);
+ replayBtn.addEventListener('click',replayScenario);
+ quoteBtn.addEventListener('click',handleRequestQuote);
+ notifReviewBtn.addEventListener('click',()=>{
+  detailOpen=!detailOpen;
+  renderNotification();
+ });
+
+ storyBtns.forEach((btn,idx)=>{
+  btn.addEventListener('click',()=>selectStory(idx));
+  btn.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'){e.preventDefault();const n=(idx+1)%OFFERS.length;storyBtns[n].focus();selectStory(n)}
+   else if(e.key==='ArrowLeft'){e.preventDefault();const n=(idx-1+OFFERS.length)%OFFERS.length;storyBtns[n].focus();selectStory(n)}
+   else if(e.key==='Home'){e.preventDefault();storyBtns[0].focus();selectStory(0)}
+   else if(e.key==='End'){e.preventDefault();storyBtns[OFFERS.length-1].focus();selectStory(OFFERS.length-1)}
+  });
+ });
+
+ // Research editorial cards are always visible for immediate scannability
+
+ // Motion toggle hook
+ window.syncExtrasStoryMotion=()=>{
+  if(calm){
+   if(introStarted&&!introDone)completeIntroImmediate();
+   if(section.classList.contains('is-morphing'))clearTx();
+  }
+ };
+
+ // Initial render
+ renderOfferCard(selectedIdx,false);
+ renderNotification();
+ syncAriaAndLabels();
+
+ if('IntersectionObserver' in window){
+  const ioEx=new IntersectionObserver(entries=>{
+   const vis=entries.some(e=>e.isIntersecting);
+   section.classList.toggle('is-inview',vis);
+   if(vis&&!introStarted)playIntroOnce();
+  },{threshold:0.22});
+  ioEx.observe(section);
+ }else{
+  section.classList.add('is-inview');
+  completeIntroImmediate();
+ }
 })();
 
 </script></body></html>
