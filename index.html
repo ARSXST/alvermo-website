@@ -1721,9 +1721,6 @@ dialog.ap-dialog::backdrop{background:rgba(4,6,11,.76);-webkit-backdrop-filter:b
 .ap-card[data-step="declined"] .ap-status-pill{color:rgba(218,224,236,.88);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 .ap-card[data-step="declined"] .ap-status-pill i{background:rgba(200,208,224,.7);box-shadow:none}
 .ap-top-right{display:flex;align-items:center;gap:6px}
-.ap-skip{height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:rgba(255,255,255,.90);font:500 11.5px/1 inherit;display:inline-flex;align-items:center;cursor:pointer;transition:background .2s,border-color .2s}
-.ap-skip:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.34);opacity:1}
-.ap-skip[hidden]{display:none!important}
 .ap-x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:rgba(255,255,255,.86);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .18s}
 .ap-x:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff;opacity:1}
 .ap-x:active{transform:scale(.92)}
@@ -2206,7 +2203,6 @@ main #choice .decisions[hidden]{display:none!important}
   <div class="ap-top">
     <span class="ap-status-pill" id="apStatusPill"><i aria-hidden="true"></i><span id="apStatusText">Workshop proposal · Demo</span></span>
     <div class="ap-top-right">
-      <button type="button" class="ap-skip" id="apSkipBtn" hidden>Skip animation</button>
       <button type="button" class="ap-x" id="apCloseBtn" aria-label="Close demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
   </div>
@@ -3784,7 +3780,7 @@ window.AlvermoConfetti=(()=>{
 (()=>{
  const modal=$('#approvalModal'),card=$('#apCard'),confettiCanvas=$('#apConfettiCanvas');
  if(!modal||!card)return;
- const statusText=$('#apStatusText'),skipBtn=$('#apSkipBtn'),closeBtn=$('#apCloseBtn');
+ const statusText=$('#apStatusText'),closeBtn=$('#apCloseBtn');
  const panes=all('[data-ap-pane]',card);
  const toCustomerBtn=$('#apToCustomerBtn'),propSummaryBtn=$('#apProposalSummaryBtn');
  const lampBtn=$('#apLampBtn'),approveBtn=$('#apApproveBtn'),declineBtn=$('#apDeclineBtn'),backPropBtn=$('#apBackProposalBtn');
@@ -3820,7 +3816,6 @@ window.AlvermoConfetti=(()=>{
   card.dataset.step=name;
   statusText.textContent=STATUS_MAP[name]||'Sample demo';
   panes.forEach(p=>p.classList.toggle('is-active',p.dataset.apPane===name));
-  skipBtn.hidden=name!=='signing';
   if(name==='proposal'){
    propSummaryBtn.hidden=s.status!=='Approved';
   }
@@ -3998,7 +3993,6 @@ window.AlvermoConfetti=(()=>{
  lampBtn.addEventListener('click',()=>light(!lit));
  approveBtn.addEventListener('click',()=>startSigningSequence(s.status==='Approved'));
  declineBtn.addEventListener('click',()=>{commitDeclineState();showStep('declined')});
- skipBtn.addEventListener('click',()=>enterApproved({celebrate:!calm,animateTotal:false}));
  closeBtn.addEventListener('click',()=>window.closeApprovalDemo(false));
  doneApprovedBtn.addEventListener('click',()=>window.closeApprovalDemo(false));
  doneDeclinedBtn.addEventListener('click',()=>window.closeApprovalDemo(false));
