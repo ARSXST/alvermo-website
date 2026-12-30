@@ -1416,6 +1416,9 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
 .ex-study:hover .ex-viz-pulse{transform:scale(1.06);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 
 .ex-study h3{margin:2px 0 0;font-size:clamp(21px,1.72vw,26px);font-weight:600;line-height:1.16;letter-spacing:-.028em;color:#ffffff;text-wrap:balance}
+@media(min-width:981px){.ex-study h3{min-height:2.32em}}
+.ex-br-desk{display:inline}
+@media(max-width:980px){.ex-br-desk{display:none}}
 .ex-study-summary{margin:0;font-size:14.5px;line-height:1.52;color:rgba(202,210,224,.86);opacity:1;max-width:none;flex:1}
 
 .ex-study-foot{margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:9px}
@@ -2135,7 +2138,7 @@ main #choice .decisions[hidden]{display:none!important}
           </g>
         </svg>
       </div>
-      <h3>Sales pressure erodes trust.</h3>
+      <h3>Sales pressure<br class="ex-br-desk"> erodes trust.</h3>
       <p class="ex-study-summary">Aggressive sales pressure was linked with lower customer satisfaction and trust — whereas helpful guidance avoided that negative pattern.</p>
       <div class="ex-study-foot">
         <div class="ex-study-meta">Journal of the Academy of Marketing Science · 2016</div>
@@ -2186,11 +2189,6 @@ main #choice .decisions[hidden]{display:none!important}
         </details>
       </div>
     </article>
-  </div>
-
-  <div class="ex-res-footer">
-    <p class="ex-res-disclaimer">These studies explore consumer behaviour in different settings. Alvermo’s impact on workshop revenue has yet to be measured.</p>
-    <a href="#calculator" class="ex-res-next">Estimate annual value <span aria-hidden="true">↓</span></a>
   </div>
 </div>
 </section>
