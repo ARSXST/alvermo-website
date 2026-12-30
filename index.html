@@ -1382,63 +1382,90 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
 .ex-notif-detail-inner{margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.45;color:rgba(196,206,222,.86)}
 .ex-notif-detail-inner em{font-style:normal;color:rgba(154,166,186,.78);display:block;margin-top:3px;font-size:11px;background:none;-webkit-text-fill-color:initial}
 
-/* === Standalone Full-Screen Editorial Research Section (#research) === */
-#research.ex-research-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:max(700px,100svh);padding:clamp(64px,7.5svh,110px) var(--pad);background:radial-gradient(ellipse 68% 52% at 50% 0%,rgba(88,144,242,.11),rgba(15,18,26,.86) 50%,#090a0b 90%),#090a0b;border-bottom:1px solid rgba(255,255,255,.06);overflow-x:clip;isolation:isolate}
-.ex-res-wrap{width:100%;max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,3.6svh,44px)}
+/* === Standalone Commercial Research & Industry Data Section (#research) === */
+#research.ex-research-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:clamp(32px,4svh,52px) var(--pad) clamp(28px,3.6svh,46px);background:radial-gradient(ellipse 68% 54% at 50% 18%,rgba(66,68,74,.44),rgba(17,18,21,.92) 56%,#090a0b 92%),#090a0b;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow-x:clip;isolation:isolate}
+#research.ex-research-section::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 42% 34% at 50% 42%,rgba(224,192,146,.045),transparent 72%)}
+.ex-res-wrap{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,2.8svh,32px)}
 
-.ex-res-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.82fr);align-items:end;gap:clamp(20px,4vw,64px)}
-.ex-res-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#c2dcff;background:rgba(94,158,255,.11);border:1px solid rgba(140,188,255,.28);box-shadow:inset 0 1px 0 rgba(210,232,255,.18);margin-bottom:18px}
-.ex-res-kicker svg{width:14px;height:14px;stroke-width:1.8;flex:none}
-.ex-res-heading{margin:0;font-size:clamp(38px,4.55vw,76px);line-height:1.02;letter-spacing:-.038em;font-weight:500;color:#fafafa;text-wrap:balance}
-.ex-res-heading em{font-style:normal;background:linear-gradient(112deg,#f5f7fb,#8d95a4 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ex-res-lead{margin:0;font-size:clamp(15.5px,1.2vw,19px);line-height:1.52;letter-spacing:-.012em;color:rgba(196,204,218,.84);opacity:1;max-width:42ch;justify-self:end}
+.ex-res-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:end;gap:clamp(16px,3.2vw,52px)}
+.ex-res-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d6c8b4;background:rgba(226,198,158,.08);border:1px solid rgba(226,198,158,.22);box-shadow:inset 0 1px 0 rgba(255,244,228,.14);margin-bottom:12px}
+.ex-res-kicker svg{width:13px;height:13px;stroke-width:1.8;flex:none;color:#d9c4a3}
+.ex-res-heading{margin:0;font-size:clamp(32px,3.55vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:500;color:#fafafa;text-wrap:balance}
+.ex-res-heading em{font-style:normal;background:linear-gradient(112deg,#ffffff 8%,#d8dce2 54%,#8a909a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex-res-lead{margin:0;font-size:clamp(14px,1.08vw,16.5px);line-height:1.5;letter-spacing:-.01em;color:rgba(202,206,214,.80);opacity:1;max-width:40ch;justify-self:end}
 
-/* Three Sculptural Liquid Glass Research Pillars */
-.ex-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);align-items:stretch}
-.ex-study{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px 22px 20px;border-radius:24px;background:linear-gradient(164deg,rgba(28,33,44,.78) 0%,rgba(14,17,24,.94) 58%,rgba(10,12,18,.98) 100%);-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1px .8px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.04),0 24px 60px -18px rgba(0,0,0,.74);opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
-.ex-study::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.09) 38%,rgba(255,255,255,.04) 68%,rgba(164,202,255,.18) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* Mobile / Tablet 3-Metric Switcher (hidden on desktop) */
+.ex-mob-tabs{display:none}
+
+/* Three Sculptural Liquid Glass Commercial Research Cards */
+.ex-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);align-items:stretch}
+.ex-study{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;padding:20px 22px 17px;border-radius:22px;background:radial-gradient(120% 64% at 50% -18%,rgba(232,202,158,.065),transparent 62%),linear-gradient(166deg,rgba(32,34,39,.82) 0%,rgba(16,17,20,.95) 56%,rgba(11,12,14,.98) 100%);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px .8px rgba(255,255,255,.20),inset 0 -1px 1px rgba(255,255,255,.04),0 24px 56px -18px rgba(0,0,0,.76);opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.ex-study::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;padding:1px;background:linear-gradient(156deg,rgba(255,255,255,.26) 0%,rgba(234,212,180,.10) 38%,rgba(255,255,255,.035) 68%,rgba(255,255,255,.14) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .ex-study>*{position:relative;z-index:1}
-#research.visible .ex-study,.calm #research .ex-study{opacity:1;transform:none}
-#research.visible .ex-study:nth-child(2){transition-delay:80ms}
-#research.visible .ex-study:nth-child(3){transition-delay:160ms}
-#research.visible .ex-study:hover{transform:translateY(-4px);box-shadow:inset 0 1px 1px rgba(220,235,255,.32),inset 0 -1px 1px rgba(255,255,255,.06),0 32px 72px -18px rgba(0,0,0,.84)}
-#research.visible .ex-study:hover::after{background:linear-gradient(156deg,rgba(206,228,255,.46) 0%,rgba(148,192,255,.16) 40%,rgba(255,255,255,.05) 70%,rgba(180,214,255,.32) 100%)}
+#research.visible .ex-study,.ex-study.is-revealed,.calm #research .ex-study{opacity:1;transform:none}
+#research.visible .ex-study:nth-child(2){transition-delay:70ms}
+#research.visible .ex-study:nth-child(3){transition-delay:140ms}
+#research.visible .ex-study:hover{transform:translateY(-3px);box-shadow:inset 0 1px 1px rgba(255,248,236,.28),inset 0 -1px 1px rgba(255,255,255,.06),0 30px 66px -18px rgba(0,0,0,.84)}
+#research.visible .ex-study:hover::after{background:linear-gradient(156deg,rgba(255,246,232,.38) 0%,rgba(232,202,158,.18) 40%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.22) 100%)}
 
-.ex-study-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ex-study-kicker{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9cc4ff;font-variant-numeric:tabular-nums}
-.ex-study-year{font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(168,178,196,.72);font-variant-numeric:tabular-nums}
+.ex-study-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ex-study-kicker{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(216,198,172,.82);font-variant-numeric:tabular-nums}
 
-/* Architectural Inset Conceptual Diagram Stage */
-.ex-viz-stage{position:relative;width:100%;height:112px;border-radius:16px;background:radial-gradient(ellipse 80% 75% at 62% 50%,rgba(94,158,255,.10),rgba(8,10,16,.84) 72%);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:8px 14px;overflow:hidden}
-.ex-viz-stage svg{width:100%;height:100%;max-width:290px;overflow:visible}
-.ex-viz-stage svg{stroke:none;fill:none}.ex-viz-lbl{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;fill:rgba(176,186,204,.72);stroke:none}
-.ex-viz-lbl.is-hi{fill:#c6dfff}
-.ex-study:hover .ex-viz-pulse{transform:scale(1.06);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+/* Primary Metric Focal Zone — Warm Champagne-Platinum Highlight */
+.ex-metric-zone{display:flex;flex-direction:column;justify-content:flex-start;min-height:136px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.075)}
+.ex-metric-top{display:flex;flex-direction:column;gap:5px}
+.ex-metric-num{position:relative;display:inline-flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(50px,4.2vw,74px);font-weight:600;line-height:.95;letter-spacing:-.052em;font-variant-numeric:tabular-nums;background:linear-gradient(168deg,#ffffff 8%,#f4e6cf 54%,#c9ad84 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(226,194,146,.16))}
+.ex-metric-num--split{font-size:clamp(38px,3.15vw,58px);letter-spacing:-.046em;gap:.14em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;filter:none}
+.ex-metric-num--split>span:first-child{display:inline-block;min-width:2.35ch;background:linear-gradient(168deg,#ffffff 8%,#f4e6cf 54%,#c9ad84 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(226,194,146,.18))}
+.ex-metric-num--split>span:last-child{background:linear-gradient(176deg,#d2d6de 12%,#8d939e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex-metric-vs{font-size:.36em;font-weight:500;letter-spacing:-.01em;color:rgba(168,172,182,.68);padding:0 .05em;align-self:baseline}
+.ex-metric-sub{font-size:12px;font-weight:500;line-height:1.34;color:rgba(186,190,198,.78);letter-spacing:-.005em}
 
-.ex-study h3{margin:2px 0 0;font-size:clamp(21px,1.72vw,26px);font-weight:600;line-height:1.16;letter-spacing:-.028em;color:#ffffff;text-wrap:balance}
-@media(min-width:981px){.ex-study h3{min-height:2.32em}}
-.ex-br-desk{display:inline}
-@media(max-width:980px){.ex-br-desk{display:none}}
-.ex-study-summary{margin:0;font-size:14.5px;line-height:1.52;color:rgba(202,210,224,.86);opacity:1;max-width:none;flex:1}
+/* Micro Visuals inside Metric Zone */
+.ex-metric-viz{margin-top:12px}
 
-.ex-study-foot{margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:9px}
-.ex-study-meta{font-size:12.5px;font-weight:500;color:rgba(166,176,194,.82);line-height:1.35}
-.ex-study-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ex-res-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#eef4ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background .2s ease,border-color .2s ease,transform .18s ease}
-.ex-res-link:hover{opacity:1;background:rgba(94,158,255,.20);border-color:rgba(155,196,255,.46);color:#fff;transform:translateY(-1px)}
+/* Card 2: Proportional 0-100% horizontal comparison bars */
+.ex-bars{display:flex;flex-direction:column;gap:7px}
+.ex-bar-row{display:flex;flex-direction:column;gap:3px}
+.ex-bar-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;line-height:1.2}
+.ex-bar-lbl{color:rgba(218,214,208,.86);font-weight:500}
+.ex-bar-row--muted .ex-bar-lbl{color:rgba(156,160,168,.72)}
+.ex-bar-val{font-weight:600;color:#f5ead8;font-variant-numeric:tabular-nums}
+.ex-bar-row--muted .ex-bar-val{color:rgba(170,174,182,.76)}
+.ex-bar-track{position:relative;width:100%;height:5.5px;border-radius:999px;background:rgba(255,255,255,.065);box-shadow:inset 0 1px 2px rgba(0,0,0,.45);overflow:hidden}
+.ex-bar-fill{display:block;height:100%;width:0%;border-radius:inherit;will-change:width}
+.ex-bar-fill--hi{background:linear-gradient(90deg,#c9ae86 0%,#f6ead6 100%);box-shadow:0 0 12px rgba(232,202,158,.28)}
+.ex-bar-fill--lo{background:linear-gradient(90deg,rgba(104,108,116,.54) 0%,rgba(142,146,156,.70) 100%)}
+
+/* Card Copy */
+.ex-study-body{display:flex;flex-direction:column;gap:7px;flex:1}
+.ex-study h3{margin:0;font-size:clamp(18px,1.38vw,21.5px);font-weight:600;line-height:1.18;letter-spacing:-.025em;color:#ffffff;text-wrap:balance}
+.ex-study-summary{margin:0;font-size:13.5px;line-height:1.48;color:rgba(198,202,210,.80);opacity:1;max-width:none}
+
+/* "In Alvermo" Compact Glass Bridge Block — aligned horizontally on desktop */
+.ex-alvermo-box{margin-top:auto;padding-top:14px}
+.ex-alvermo-inner{padding:11px 13px;border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.055) 0%,rgba(18,19,22,.72) 100%);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px .5px rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px;min-height:68px}
+.ex-alvermo-head{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:#e6d6be}
+.ex-alvermo-mark{width:13px;height:10px;fill:#ecdcc4;stroke:none;flex:none;display:block}
+.ex-alvermo-text{margin:0;font-size:12.5px;line-height:1.42;color:rgba(218,220,226,.88);opacity:1;max-width:none}
+
+/* Compact 2-row Source & Citation Footer */
+.ex-study-foot{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:5px}
+.ex-study-foot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ex-study-meta{font-size:11.5px;font-weight:500;color:rgba(166,170,178,.78);line-height:1.3;min-width:0;flex:1 1 130px}
+.ex-res-link{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:#f4f4f6;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.15);white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .18s ease}
+.ex-res-link:hover{opacity:1;background:rgba(232,202,158,.15);border-color:rgba(232,202,158,.38);color:#fff;transform:translateY(-1px)}
 .ex-cite{border:0;margin:0;padding:0;width:100%}
-.ex-cite summary{list-style:none;padding:2px 0;font-size:12px;font-weight:500;color:rgba(156,166,184,.74);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:color .2s ease}
+.ex-cite summary{list-style:none;padding:1px 0;font-size:11px;font-weight:500;color:rgba(154,158,168,.72);display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s ease}
 .ex-cite summary::-webkit-details-marker{display:none}
-.ex-cite summary:after{content:'▾';font-size:10px;opacity:.75;transition:transform .2s ease}
+.ex-cite summary:after{content:'▾';font-size:9.5px;opacity:.75;transition:transform .2s ease}
 .ex-cite[open] summary:after{content:'▾';transform:rotate(180deg)}
-.ex-cite summary:hover{color:#dce4f2;opacity:1}
-.ex-cite-title{margin:6px 0 0;font-size:12.5px;line-height:1.42;color:rgba(182,192,210,.82);font-style:italic;opacity:1;max-width:none}
+.ex-cite summary:hover{color:#e6e8ee;opacity:1}
+.ex-cite-title{margin:4px 0 0;font-size:11.5px;line-height:1.38;color:rgba(184,188,198,.82);font-style:italic;opacity:1;max-width:none}
 
 /* Credibility Bottom Bar */
-.ex-res-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
-.ex-res-disclaimer{margin:0;font-size:13px;line-height:1.48;color:rgba(164,174,192,.78);opacity:1;max-width:68ch}
-.ex-res-next{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:#dbe7fa;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .18s ease}
-.ex-res-next:hover{opacity:1;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.ex-res-footer{display:flex;align-items:center;justify-content:flex-start;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.ex-res-disclaimer{margin:0;font-size:12px;line-height:1.42;color:rgba(166,170,178,.74);opacity:1;max-width:none}
 
 /* === Refined Compact Liquid Glass Workshop Console (#workshop) === */
 #workshop.work{grid-template-columns:minmax(300px,.90fr) minmax(0,1.08fr);gap:clamp(36px,5vw,76px);align-items:center;padding:clamp(74px,7.2vw,118px) var(--pad);overflow:visible}
@@ -1474,10 +1501,12 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
 /* Desktop height tuning so entire interactive stage fits cleanly within 1 viewport */
 @media(min-width:861px) and (max-height:840px){
  #extrasStory{min-height:100svh;padding-block:clamp(36px,4.5svh,58px)}
- #research.ex-research-section{min-height:100svh;padding-block:clamp(42px,5svh,64px)}
- .ex-res-wrap{gap:22px}
- .ex-res-heading{font-size:clamp(32px,3.6vw,56px)}
- .ex-viz-stage{height:92px}
+ #research.ex-research-section{min-height:0;padding-block:clamp(18px,2.4svh,30px)}
+ .ex-res-wrap{gap:14px}
+ .ex-res-heading{font-size:clamp(28px,3.1vw,46px)}
+ .ex-metric-zone{min-height:118px;padding-bottom:10px;margin-bottom:10px}
+ .ex-study{padding:14px 16px 12px}
+ .ex-alvermo-inner{padding:8px 11px;min-height:68px}
  #extrasStory .ex-eyebrow{margin-bottom:12px}
  #extrasStory h2.ex-title{font-size:clamp(34px,3.8vw,60px)}
  #extrasStory .ex-desc{margin:14px 0 20px;font-size:15.5px}
@@ -1489,14 +1518,32 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
  .ex-up-body{padding:11px 13px 12px}
 }
 
-/* Tablet Research stacking */
-@media(max-width:980px){
- #research.ex-research-section{min-height:auto;padding:72px var(--pad)}
- .ex-res-top{grid-template-columns:1fr;gap:14px}
- .ex-res-lead{justify-self:start}
- .ex-studies{grid-template-columns:1fr;gap:16px}
- .ex-study{padding:20px 18px 18px}
+/* Tablet & Mobile Single-Screen Research Switcher */
+@media(min-width:1021px){
+ .ex-study-foot-row{min-height:32px}
 }
+@media(min-width:1021px) and (max-width:1280px){
+ .ex-alvermo-inner{min-height:92px}
+}
+@media(max-width:1020px){
+ #research.ex-research-section{min-height:0;padding:30px var(--pad) 28px}
+ .ex-res-wrap{gap:14px}
+ .ex-res-top{grid-template-columns:1fr;gap:8px}
+ .ex-res-lead{justify-self:start;max-width:60ch}
+ .ex-mob-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:16px;background:rgba(14,15,18,.84);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+ .ex-mob-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:7px 6px;border-radius:12px;text-align:center;color:rgba(176,180,188,.76);background:transparent;border:1px solid transparent;transition:background .2s ease,border-color .2s ease,color .2s ease}
+ .ex-mob-tab strong{font-size:14px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:rgba(218,214,208,.82);line-height:1.1;white-space:nowrap}
+ .ex-mob-tab span{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(154,158,166,.70);line-height:1.1}
+ .ex-mob-tab[aria-selected="true"]{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(24,25,29,.94));border-color:rgba(232,202,158,.30);box-shadow:inset 0 1px 0 rgba(255,246,232,.18),0 6px 16px -6px rgba(0,0,0,.6)}
+ .ex-mob-tab[aria-selected="true"] strong{color:#f6ead6}
+ .ex-mob-tab[aria-selected="true"] span{color:#d4bfa0}
+ .ex-studies{display:block}
+ .ex-study{display:none;padding:18px 18px 15px}
+ .ex-study.is-mob-active{display:flex;opacity:1;transform:none;animation:exTabIn .28s cubic-bezier(.22,1,.36,1) both}
+ .ex-metric-zone{min-height:0}
+ .ex-alvermo-inner{min-height:0}
+}
+@keyframes exTabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Mobile Layout (320px - 860px) */
 @media(max-width:860px){
@@ -1552,16 +1599,24 @@ main button.cta:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shado
  .ex-quote-btn{width:100%;min-height:44px}
  .ex-up-note{text-align:center}
 
- #research.ex-research-section{padding:58px var(--pad) 60px}
- .ex-res-wrap{gap:22px}
- .ex-res-kicker{margin-bottom:12px;font-size:10.5px}
- .ex-res-heading{font-size:clamp(32px,9vw,46px)}
- .ex-res-lead{font-size:14.5px}
- .ex-study{padding:18px 16px 16px;border-radius:20px;gap:11px}
- .ex-viz-stage{height:96px}
- .ex-study h3{font-size:20px}
- .ex-study-summary{font-size:13.5px}
- .ex-res-footer{flex-direction:column;align-items:flex-start;gap:14px}
+ #research.ex-research-section{padding:24px var(--pad) 22px}
+ .ex-res-wrap{gap:12px}
+ .ex-res-kicker{margin-bottom:6px;font-size:9.5px;padding:4px 10px}
+ .ex-res-heading{font-size:clamp(26px,7.2vw,36px);line-height:1.05}
+ .ex-res-lead{font-size:12.5px;line-height:1.4}
+ .ex-study{padding:15px 15px 13px;border-radius:19px}
+ .ex-study-head{margin-bottom:8px}
+ .ex-metric-zone{min-height:0;padding-bottom:10px;margin-bottom:10px}
+ .ex-metric-num{font-size:clamp(42px,11.5vw,54px)}
+ .ex-metric-num--split{font-size:clamp(32px,8.8vw,44px)}
+ .ex-metric-sub{font-size:11.5px}
+ .ex-metric-viz{margin-top:9px}
+ .ex-study h3{font-size:17.5px;line-height:1.18}
+ .ex-alvermo-box{padding-top:9px}
+ .ex-alvermo-inner{padding:9px 11px;min-height:0}
+ .ex-alvermo-text{font-size:12px;line-height:1.38}
+ .ex-study-foot{margin-top:10px;padding-top:9px}
+ .ex-res-footer{padding-top:10px}
  #workshop.work{padding:64px var(--pad) 58px}
  #workshop .desk{max-width:100%;padding:18px 15px 14px;border-radius:20px;margin-top:16px}
  #workshop .signal{top:-16px;right:12px;font-size:11.5px;padding:4px 10px 4px 4px}
@@ -1819,32 +1874,27 @@ main #choice .decisions[hidden]{display:none!important}
 
 .ex-cite-mob,.ex-mob-summary{display:none}
 @media(max-width:860px){
- #research.ex-research-section{min-height:auto;padding:44px var(--pad) 46px}
- .ex-res-wrap{gap:16px}
- .ex-res-top{gap:8px}
- .ex-res-kicker{margin-bottom:8px;font-size:10px;padding:4px 10px}
- .ex-res-heading{font-size:clamp(28px,7.8vw,40px);line-height:1.05}
- .ex-res-lead{font-size:13.5px;line-height:1.42}
- .ex-studies{gap:10px}
- .ex-study{padding:13px 14px 12px;border-radius:18px;gap:6px}
- .ex-viz-stage{display:none}
- .ex-study-head{gap:8px}
- .ex-study-kicker{font-size:10px}
- .ex-study-year{font-size:10.5px}
- .ex-study h3{margin:0;font-size:17px;line-height:1.22}
+ .ex-study-kicker{font-size:9.5px}
  .ex-study-summary{display:none}
- .ex-study-foot{margin-top:2px;padding-top:8px;gap:6px}
- .ex-study-meta{font-size:11.5px;line-height:1.3}
- .ex-study-actions{margin-top:1px}
- .ex-res-link{padding:5px 11px;font-size:11.5px}
+ .ex-study-meta{font-size:11px;line-height:1.3}
+ .ex-res-link{padding:5px 10px;font-size:11px}
  .ex-cite-desk{display:none}
  .ex-cite-mob{display:inline}
- .ex-cite summary{font-size:11.5px;padding:3px 0}
- .ex-mob-summary{display:block;margin:6px 0 4px;font-size:12.5px;line-height:1.45;color:rgba(202,210,224,.88);opacity:1;max-width:none}
- .ex-cite-title{margin-top:4px;font-size:11.5px}
- .ex-res-footer{padding-top:12px;gap:10px}
- .ex-res-disclaimer{font-size:11.5px;line-height:1.4}
- .ex-res-next{font-size:12.5px;padding:7px 13px}
+ .ex-cite summary{font-size:11px;padding:2px 0}
+ .ex-mob-summary{display:block;margin:5px 0 4px;font-size:12px;line-height:1.44;color:rgba(202,212,228,.88);opacity:1;max-width:none}
+ .ex-cite-title{margin-top:3px;font-size:11px}
+ .ex-res-disclaimer{font-size:11px;line-height:1.38}
+}
+@media(max-width:360px){
+ .ex-mob-tab strong{font-size:12px}
+ .ex-mob-tab span{font-size:8.5px}
+ .ex-metric-num{font-size:38px}
+ .ex-metric-num--split{font-size:30px}
+ .ex-self-chip{padding:4px 8px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #research *,#research *::before,#research *::after{transition:none!important;animation:none!important}
+ .ex-self-chip{opacity:1!important;transform:none!important}
 }
 
 
@@ -2074,125 +2124,133 @@ main #choice .decisions[hidden]{display:none!important}
 <div class="ex-res-wrap">
   <div class="ex-res-top">
     <div>
-      <span class="ex-res-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg>Peer-reviewed research · 3 studies</span>
-      <h2 class="ex-res-heading" id="exResHeading">The science behind<br><em>a softer approach.</em></h2>
+      <span class="ex-res-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg>Research &amp; automotive industry data</span>
+      <h2 class="ex-res-heading" id="exResHeading">More revenue from<br><em>the builds you already have.</em></h2>
     </div>
-    <p class="ex-res-lead">Research suggests that the relevance of an offer and the way it’s presented can influence customer satisfaction and trust.</p>
+    <p class="ex-res-lead">How recommendations, visual context and digital self-service shape buying decisions — built into your customer’s build portal.</p>
+  </div>
+
+  <div class="ex-mob-tabs" role="tablist" aria-label="Research and industry data">
+    <button type="button" class="ex-mob-tab" role="tab" aria-selected="true" data-res-tab="0"><strong>+12.4%</strong><span>01 · Recs</span></button>
+    <button type="button" class="ex-mob-tab" role="tab" aria-selected="false" data-res-tab="1"><strong>41% vs 17%</strong><span>02 · Visual</span></button>
+    <button type="button" class="ex-mob-tab" role="tab" aria-selected="false" data-res-tab="2"><strong>£5.8M+</strong><span>03 · UK Data</span></button>
   </div>
 
   <div class="ex-studies">
-    <article class="ex-study">
+    <article class="ex-study is-mob-active" data-res-card="0">
       <div class="ex-study-head">
-        <span class="ex-study-kicker">01 · Relevance matters</span>
-        <span class="ex-study-year">2016</span>
+        <span class="ex-study-kicker">01 · Product recommendations</span>
       </div>
-      <div class="ex-viz-stage" aria-hidden="true">
-        <svg viewBox="0 0 260 90">
-          <g opacity=".45">
-            <circle cx="52" cy="40" r="22" stroke="rgba(255,255,255,.26)" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
-            <circle cx="43" cy="31" r="3" fill="rgba(255,255,255,.38)"/>
-            <circle cx="64" cy="48" r="2.6" fill="rgba(255,255,255,.30)"/>
-            <circle cx="47" cy="52" r="2.2" fill="rgba(255,255,255,.24)"/>
-            <text x="52" y="79" text-anchor="middle" class="ex-viz-lbl">Off-stage</text>
-          </g>
-          <path d="M98 40h46" stroke="rgba(160,192,245,.32)" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M139 35l6 5-6 5" stroke="rgba(160,192,245,.55)" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <g class="ex-viz-pulse">
-            <circle cx="198" cy="40" r="27" stroke="rgba(147,192,255,.24)" stroke-width="1.2" fill="rgba(94,158,255,.05)"/>
-            <circle cx="198" cy="40" r="17" stroke="rgba(147,192,255,.52)" stroke-width="1.4" fill="rgba(94,158,255,.08)"/>
-            <circle cx="198" cy="40" r="6" fill="#a8ceff"/>
-            <text x="198" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">In context</text>
-          </g>
-        </svg>
+      <div class="ex-metric-zone">
+        <div class="ex-metric-top">
+          <div class="ex-metric-num" data-count-to="12.4" data-count-prefix="+" data-count-suffix="%" data-count-decimals="1">+12.4%</div>
+          <div class="ex-metric-sub">Purchase likelihood · Online retail experiment</div>
+        </div>
       </div>
-      <h3>Irrelevant offers lower satisfaction.</h3>
-      <p class="ex-study-summary">Three experiments found that poorly matched extras reduced customer satisfaction — while highly relevant offers were received far more favourably.</p>
+      <div class="ex-study-body">
+        <h3>Help customers discover more.</h3>
+        <p class="ex-study-summary">Personalised recommendations lifted purchase likelihood by 12.4% and basket value by 1.7% in a randomised retail experiment.</p>
+        <div class="ex-alvermo-box">
+          <div class="ex-alvermo-inner">
+            <div class="ex-alvermo-head"><svg class="ex-alvermo-mark" viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>In Alvermo</div>
+            <p class="ex-alvermo-text">Optional extras appear inside the build portal with descriptions and prices.</p>
+          </div>
+        </div>
+      </div>
       <div class="ex-study-foot">
-        <div class="ex-study-meta">Journal of Service Theory and Practice · 2016</div>
-        <div class="ex-study-actions">
-          <a href="https://doi.org/10.1108/JSTP-10-2014-0232" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        <div class="ex-study-foot-row">
+          <div class="ex-study-meta">Information Systems Research · 2022</div>
+          <a href="https://ideas.repec.org/a/inm/orisre/v33y2022i2p620-637.html" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
         </div>
         <details class="ex-cite">
-          <summary><span class="ex-cite-desk">Paper title</span><span class="ex-cite-mob">Study details</span></summary>
-          <p class="ex-mob-summary">Three experiments found that poorly matched extras reduced customer satisfaction — while highly relevant offers were received far more favourably.</p>
-          <p class="ex-cite-title">Prompting additional purchases while providing service: does it offend the customer?</p>
+          <summary><span class="ex-cite-desk">Study title</span><span class="ex-cite-mob">Study details</span></summary>
+          <p class="ex-mob-summary">A randomised experiment at an online book retailer found that personalised recommendations increased purchase likelihood by 12.4% and basket value by 1.7%.</p>
+          <p class="ex-cite-title">How Do Recommender Systems Lead to Consumer Purchases? A Causal Mediation Analysis of a Field Experiment.</p>
         </details>
       </div>
     </article>
 
-    <article class="ex-study">
+    <article class="ex-study" data-res-card="1">
       <div class="ex-study-head">
-        <span class="ex-study-kicker">02 · Trust &amp; pressure</span>
-        <span class="ex-study-year">2016</span>
+        <span class="ex-study-kicker">02 · Automotive servicing</span>
       </div>
-      <div class="ex-viz-stage" aria-hidden="true">
-        <svg viewBox="0 0 260 90">
-          <line x1="20" y1="66" x2="240" y2="66" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-          <path d="M24 38 C76 42, 148 52, 228 62" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
-          <text x="228" y="79" text-anchor="end" class="ex-viz-lbl">Sales pressure</text>
-          <g class="ex-viz-pulse">
-            <path d="M24 50 C86 48, 146 34, 226 22" stroke="#9cc4ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <circle cx="226" cy="22" r="9" fill="rgba(94,158,255,.18)"/>
-            <circle cx="226" cy="22" r="4" fill="#c2dcff"/>
-            <text x="24" y="21" text-anchor="start" class="ex-viz-lbl is-hi">Helpful guidance</text>
-          </g>
-        </svg>
+      <div class="ex-metric-zone">
+        <div class="ex-metric-top">
+          <div class="ex-metric-num ex-metric-num--split"><span data-count-to="41" data-count-suffix="%" data-count-decimals="0">41%</span><span class="ex-metric-vs">vs</span><span data-count-to="17" data-count-suffix="%" data-count-decimals="0">17%</span></div>
+          <div class="ex-metric-sub">Customers who had recommended work carried out</div>
+        </div>
+        <div class="ex-metric-viz">
+          <div class="ex-bars" role="group" aria-label="Comparison on a 0 to 100 percent scale">
+            <div class="ex-bar-row">
+              <div class="ex-bar-meta"><span class="ex-bar-lbl">With photos or video</span><span class="ex-bar-val" data-count-to="41" data-count-suffix="%" data-count-decimals="0">41%</span></div>
+              <div class="ex-bar-track"><span class="ex-bar-fill ex-bar-fill--hi" data-bar-to="41" style="width:41%"></span></div>
+            </div>
+            <div class="ex-bar-row ex-bar-row--muted">
+              <div class="ex-bar-meta"><span class="ex-bar-lbl">Without photos or video</span><span class="ex-bar-val" data-count-to="17" data-count-suffix="%" data-count-decimals="0">17%</span></div>
+              <div class="ex-bar-track"><span class="ex-bar-fill ex-bar-fill--lo" data-bar-to="17" style="width:17%"></span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3>Sales pressure<br class="ex-br-desk"> erodes trust.</h3>
-      <p class="ex-study-summary">Aggressive sales pressure was linked with lower customer satisfaction and trust — whereas helpful guidance avoided that negative pattern.</p>
+      <div class="ex-study-body">
+        <h3>Show what the work involves.</h3>
+        <p class="ex-study-summary">In a US service study, 41% had recommended work done when inspection results included photos or video, compared with 17% without.</p>
+        <div class="ex-alvermo-box">
+          <div class="ex-alvermo-inner">
+            <div class="ex-alvermo-head"><svg class="ex-alvermo-mark" viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>In Alvermo</div>
+            <p class="ex-alvermo-text">Link each extra to a real build photo so customers see where it fits.</p>
+          </div>
+        </div>
+      </div>
       <div class="ex-study-foot">
-        <div class="ex-study-meta">Journal of the Academy of Marketing Science · 2016</div>
-        <div class="ex-study-actions">
-          <a href="https://doi.org/10.1007/s11747-015-0468-z" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        <div class="ex-study-foot-row">
+          <div class="ex-study-meta">J.D. Power · 2025</div>
+          <a href="https://www.jdpower.com/business/press-releases/2025-us-aftermarket-service-index-asi-study" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
         </div>
         <details class="ex-cite">
-          <summary><span class="ex-cite-desk">Paper title</span><span class="ex-cite-mob">Study details</span></summary>
-          <p class="ex-mob-summary">Aggressive sales pressure was linked with lower customer satisfaction and trust — whereas helpful guidance avoided that negative pattern.</p>
-          <p class="ex-cite-title">An offer you can’t refuse: consumer perceptions of sales pressure</p>
+          <summary><span class="ex-cite-desk">Study title</span><span class="ex-cite-mob">Study details</span></summary>
+          <p class="ex-mob-summary">In a US automotive service study, 41% of full-service maintenance and repair customers who received inspection results with photos or video had the recommended work done, compared with 17% among those who received inspection results without them.</p>
+          <p class="ex-cite-title">2025 U.S. Aftermarket Service Index Study.</p>
         </details>
       </div>
     </article>
 
-    <article class="ex-study">
+    <article class="ex-study" data-res-card="2">
       <div class="ex-study-head">
-        <span class="ex-study-kicker">03 · Freedom to decide</span>
-        <span class="ex-study-year">2025</span>
+        <span class="ex-study-kicker">03 · UK automotive industry</span>
       </div>
-      <div class="ex-viz-stage" aria-hidden="true">
-        <svg viewBox="0 0 260 90">
-          <g class="ex-viz-pulse">
-            <circle cx="62" cy="42" r="17" stroke="rgba(147,192,255,.45)" stroke-width="1.3" fill="rgba(94,158,255,.08)"/>
-            <circle cx="62" cy="42" r="6" fill="#b4d4ff"/>
-            <path d="M88 30a24 24 0 0 1 0 24" stroke="rgba(156,196,255,.70)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            <path d="M104 22a36 36 0 0 1 0 40" stroke="rgba(156,196,255,.42)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-            <path d="M120 15a48 48 0 0 1 0 54" stroke="rgba(156,196,255,.22)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-            <circle cx="176" cy="24" r="4" fill="rgba(194,220,255,.78)"/>
-            <circle cx="204" cy="42" r="4.5" fill="#9cc4ff"/>
-            <circle cx="176" cy="60" r="4" fill="rgba(194,220,255,.65)"/>
-            <path d="M144 34l24-8M148 42h46M144 50l24 8" stroke="rgba(156,196,255,.28)" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-          <text x="62" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">Agency</text>
-          <text x="192" y="79" text-anchor="middle" class="ex-viz-lbl is-hi">Word of mouth</text>
-        </svg>
+      <div class="ex-metric-zone">
+        <div class="ex-metric-top">
+          <div class="ex-metric-num" data-count-to="5.8" data-count-prefix="£" data-count-suffix="M+" data-count-decimals="1">£5.8M+</div>
+          <div class="ex-metric-sub">Additional purchases through Tjekvik · UK, 2023</div>
+        </div>
       </div>
-      <h3>Freedom to decide sparks referrals.</h3>
-      <p class="ex-study-summary">Across five experiments, encouraging customers to consider their options strengthened their sense of control and supported positive word of mouth.</p>
+      <div class="ex-study-body">
+        <h3>Let customers choose extras themselves.</h3>
+        <p class="ex-study-summary">Over 154,000 UK customers added extras through Tjekvik’s digital check-in in 2023 — over £5.8 million in combined value.</p>
+        <div class="ex-alvermo-box">
+          <div class="ex-alvermo-inner">
+            <div class="ex-alvermo-head"><svg class="ex-alvermo-mark" viewBox="0 0 46 36" aria-hidden="true"><path d="M0 34 19 2h8L8 34Zm15 0 13-22 14 22H32l-4-8-5 8Z"/></svg>In Alvermo</div>
+            <p class="ex-alvermo-text">Customers browse extras and request a quote straight from their portal.</p>
+          </div>
+        </div>
+      </div>
       <div class="ex-study-foot">
-        <div class="ex-study-meta">Psychology &amp; Marketing · 2025</div>
-        <div class="ex-study-actions">
-          <a href="https://doi.org/10.1002/mar.70019" target="_blank" rel="noopener noreferrer" class="ex-res-link">Read study <span aria-hidden="true">↗</span></a>
+        <div class="ex-study-foot-row">
+          <div class="ex-study-meta">Tjekvik · UK automotive aftermarket data · 2023</div>
+          <a href="https://tjekvik.com/blog/digital-self-service-helps-dealers-enhance-profit-and-customer-satisfaction/" target="_blank" rel="noopener noreferrer" class="ex-res-link">View industry report <span aria-hidden="true">↗</span></a>
         </div>
         <details class="ex-cite">
-          <summary><span class="ex-cite-desk">Paper title</span><span class="ex-cite-mob">Study details</span></summary>
-          <p class="ex-mob-summary">Across five experiments, encouraging customers to consider their options strengthened their sense of control and supported positive word of mouth.</p>
-          <p class="ex-cite-title">When Less Pressure Leads to More Talk: Sales Tactics and Word-of-Mouth</p>
+          <summary><span class="ex-cite-desk">Report details</span><span class="ex-cite-mob">Report details</span></summary>
+          <p class="ex-mob-summary">In 2023, more than 154,000 UK customers chose additional products and services through Tjekvik’s digital check-in system, with a combined value of over £5.8 million.</p>
+          <p class="ex-cite-title">Digital self-service helps dealers enhance profit and customer satisfaction (Tjekvik, 2023).</p>
         </details>
       </div>
     </article>
   </div>
 </div>
 </section>
-<section class="block numbers" id="calculator"><div><small>Sample calculation</small><h2>What could one more extra be worth?</h2><p>Explore what additional approved extras could add up to over a year.</p></div><div class="sample" id="calc"><div class="cg-field"><div class="cg-label-row"><label for="calcCount">Additional extras per month</label><b id="calcCountVal"></b></div><div class="cg-slider" data-cg-slider><span class="cg-track" aria-hidden="true"><span class="cg-fill"></span></span><span class="cg-thumb" aria-hidden="true"></span><input id="calcCount" type="range" min="1" max="15" value="1"></div></div><div class="cg-field"><div class="cg-label-row"><label for="calcPrice">Average extra price</label><b id="calcPriceVal"></b></div><div class="cg-slider" data-cg-slider><span class="cg-track" aria-hidden="true"><span class="cg-fill"></span></span><span class="cg-thumb" aria-hidden="true"></span><input id="calcPrice" type="range" min="100" max="4000" step="20" value="180"></div></div><span class="calc-annual-label">Annual value</span><output id="annual"></output><div id="calc-formula"></div><div id="calc-sub" aria-live="polite"></div><p class="calc-note">Illustrative calculation only. Approved extras are not payments or profit. Results depend on customer decisions, materials and labour costs.</p></div></section>
+<section class="block numbers" id="calculator"><div><small>Sample calculation</small><h2>What could one more “yes” be worth?</h2><p>Explore what additional approved extras could add up to over a year.</p></div><div class="sample" id="calc"><div class="cg-field"><div class="cg-label-row"><label for="calcCount">Additional extras per month</label><b id="calcCountVal"></b></div><div class="cg-slider" data-cg-slider><span class="cg-track" aria-hidden="true"><span class="cg-fill"></span></span><span class="cg-thumb" aria-hidden="true"></span><input id="calcCount" type="range" min="1" max="15" value="1"></div></div><div class="cg-field"><div class="cg-label-row"><label for="calcPrice">Average extra price</label><b id="calcPriceVal"></b></div><div class="cg-slider" data-cg-slider><span class="cg-track" aria-hidden="true"><span class="cg-fill"></span></span><span class="cg-thumb" aria-hidden="true"></span><input id="calcPrice" type="range" min="100" max="4000" step="20" value="180"></div></div><span class="calc-annual-label">Annual value</span><output id="annual"></output><div id="calc-formula"></div><div id="calc-sub" aria-live="polite"></div><p class="calc-note">Illustrative calculation only. Approved extras are not payments or profit. Results depend on customer decisions, materials and labour costs.</p></div></section>
 <section class="block plans" id="plans"><div><small>Workshop subscription</small><h2>Try Alvermo <br>free for 21 days.</h2><p>Trial sign-ups open soon. You’ll get 21 days free and help setting up your first build — no credit card or sales call required. After the trial, you choose whether to continue.</p><div class="plan-perks"><span class="plan-perk">21 days free</span><span class="plan-perk">No card required</span><span class="plan-perk">Free setup</span><span class="plan-perk">No sales call</span></div></div><div class="sample"><label>Workshop region<select id="market"><option value="UK">United Kingdom · GBP</option><option value="US">United States · USD</option></select></label><div class="tariffs"><button type="button" aria-pressed="false"><span class="tariff-head"><span>Monthly</span></span><strong>£99</strong><span class="tariff-sub">per month</span></button><button type="button" aria-pressed="true"><span class="tariff-head"><span>Six months</span><span class="save-badge" id="saveBadge">Save £175</span></span><strong>£419</strong><span class="tariff-sub" id="sixSub">≈ £69.83 per month</span></button></div><p id="terms" aria-live="polite"></p><p class="trial"><button type="button" class="link" onclick="openApprovalDemo({startStep:'proposal'})">Try the £180 lighting demo</button></p></div></section>
 <section id="faq" class="block"><div class="faq-left"><small>FAQ</small><h2>Before you start</h2><p class="faq-lead">Select any question to see how Alvermo handles it in practice.</p><div class="faq-stage-wrap"><div class="faq-stage-head"><span class="faq-stage-kicker"><i aria-hidden="true"></i><span id="faqStageKicker">01 / 09 · Private link</span></span><div class="faq-stage-nav"><button type="button" class="faq-sbtn" id="faqPrevBtn" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="faq-sbtn" id="faqNextBtn" aria-label="Next question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="faq-stage" id="faqStage" aria-live="polite"></div><div class="faq-stage-dots" id="faqStageDots" aria-label="Quick switch FAQ preview"></div></div></div><div class="faq-right"><div class="faq-list" id="faqList"><div class="faq-item is-open" data-faq-idx="0"><button type="button" class="faq-q" id="faq-btn-0" aria-expanded="true" aria-controls="faq-panel-0"><span class="faq-num">01</span><span class="faq-qtext">Does my customer need to install an app?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0"><div class="faq-panel-inner"><p class="faq-ans">No. Send your customer one private project link by WhatsApp or email and it opens straight in their phone or desktop browser — no download or account needed. Share the link only with your customer, as anyone with it can view the project.</p><div class="faq-mob-slot" data-mob-visual="0"></div></div></div></div><div class="faq-item" data-faq-idx="1"><button type="button" class="faq-q" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"><span class="faq-num">02</span><span class="faq-qtext">How much extra work does this create for my team?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><div class="faq-panel-inner"><p class="faq-ans">Very little. Open the build, add a photo and a short note, and publish in under a minute. You only add a priced option when there is a real choice for the customer to make.</p><div class="faq-mob-slot" data-mob-visual="1"></div></div></div></div><div class="faq-item" data-faq-idx="2"><button type="button" class="faq-q" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span class="faq-num">03</span><span class="faq-qtext">Can customers approve extras from their phone?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><div class="faq-panel-inner"><p class="faq-ans">Yes. From the same private link, your customer sees the photo, the added cost and the updated build total, then confirms their choice directly on their phone.</p><div class="faq-mob-slot" data-mob-visual="2"></div></div></div></div><div class="faq-item" data-faq-idx="3"><button type="button" class="faq-q" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"><span class="faq-num">04</span><span class="faq-qtext">How do customers sign off extra work?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-panel-inner"><p class="faq-ans">Customers review the extra work and updated price, enter their name, verify their email with a one-time code and draw their signature. The workshop receives a record of the approved change.</p><div class="faq-mob-slot" data-mob-visual="3"></div></div></div></div><div class="faq-item" data-faq-idx="4"><button type="button" class="faq-q" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"><span class="faq-num">05</span><span class="faq-qtext">What happens if a customer declines an extra?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4"><div class="faq-panel-inner"><p class="faq-ans">The original quote stays unchanged and the declined option is recorded clearly alongside the build, so there is no awkward back-and-forth later.</p><div class="faq-mob-slot" data-mob-visual="4"></div></div></div></div><div class="faq-item" data-faq-idx="5"><button type="button" class="faq-q" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5"><span class="faq-num">06</span><span class="faq-qtext">Does Alvermo collect payments from my customers?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-panel-inner"><p class="faq-ans">No. Approving an extra records the customer’s decision, the updated total and an approval PDF — no payment is taken at approval. Your workshop handles invoicing and collection as usual.</p><div class="faq-mob-slot" data-mob-visual="5"></div></div></div></div><div class="faq-item" data-faq-idx="6"><button type="button" class="faq-q" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6"><span class="faq-num">07</span><span class="faq-qtext">Can I try Alvermo without a credit card?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-panel-inner"><p class="faq-ans">Yes. Trial sign-ups open soon: UK workshops get 21 days free with no card required and free help setting up your first build.</p><div class="faq-mob-slot" data-mob-visual="6"></div></div></div></div><div class="faq-item" data-faq-idx="7"><button type="button" class="faq-q" id="faq-btn-7" aria-expanded="false" aria-controls="faq-panel-7"><span class="faq-num">08</span><span class="faq-qtext">Do I need to book a sales call?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7"><div class="faq-panel-inner"><p class="faq-ans">No sales call is required. When trial sign-ups open, send a quick message or email and we will set up your workshop manually — no mandatory calls.</p><div class="faq-mob-slot" data-mob-visual="7"></div></div></div></div><div class="faq-item" data-faq-idx="8"><button type="button" class="faq-q" id="faq-btn-8" aria-expanded="false" aria-controls="faq-panel-8"><span class="faq-num">09</span><span class="faq-qtext">What happens after my 21-day trial?</span><span class="faq-toggle" aria-hidden="true"><i></i><i></i></span></button><div class="faq-panel" id="faq-panel-8" role="region" aria-labelledby="faq-btn-8"><div class="faq-panel-inner"><p class="faq-ans">After 21 days, you decide whether to continue. UK workshop pricing is £99 per month, or £419 upfront for six months (approx. £69.83/month, saving £175 compared with six monthly payments).</p><div class="faq-mob-slot" data-mob-visual="8"></div></div></div></div></div><div class="faq-notes"><div class="faq-notes-title">Demo &amp; privacy notes</div><p><strong>Optional AI:</strong> Write your own updates or draft a note with Alvermo AI — always check the facts and photos before you publish.</p><p><strong>Try the approval flow:</strong> <button type="button" class="faq-demo-link" id="owner-sample" onclick="openApprovalDemo({startStep:'proposal'})">Open the £180 lighting demo</button> to step through the workshop proposal, customer preview, simulated sign-off and sample PDF.</p><p><strong>Demo data:</strong> Sample changes and messages on this page stay in this browser tab only and disappear on reload. Use fictional details only — no account, payment or signature is created.</p></div></div></section>
 <section class="close"><canvas width="440" height="300" aria-label="Interactive metal Alvermo monogram"></canvas><h2>Ready for your<br>next build?</h2><div class="close-actions"><button type="button" class="cta" onclick="openApprovalDemo({startStep:'proposal'})">Try the £180 approval demo</button><button type="button" class="line" onclick="openBuildStory(0)">Explore the Sprinter stories</button></div></section>
@@ -2652,7 +2710,7 @@ function reset(){
  light(false);Object.assign(s,{status:'Awaiting decision',messages:[],posted:false,liked:false,workshopReplied:false});slide=0;sync()
 }
 all('[data-n]').forEach(b=>b.onclick=()=>choose(+b.dataset.n))
-function setMotion(){document.body.classList.toggle('calm',calm);$('#motion').textContent=calm?'Motion off':'Motion on';$('#motion').setAttribute('aria-pressed',String(!calm));if(typeof window.syncHeroStoriesMotion==='function')window.syncHeroStoriesMotion();if(typeof window.syncHandoverAmbient==='function')window.syncHandoverAmbient();if(typeof window.syncExtrasStoryMotion==='function')window.syncExtrasStoryMotion();scrollFX()}
+function setMotion(){document.body.classList.toggle('calm',calm);$('#motion').textContent=calm?'Motion off':'Motion on';$('#motion').setAttribute('aria-pressed',String(!calm));if(typeof window.syncHeroStoriesMotion==='function')window.syncHeroStoriesMotion();if(typeof window.syncHandoverAmbient==='function')window.syncHandoverAmbient();if(typeof window.syncExtrasStoryMotion==='function')window.syncExtrasStoryMotion();if(typeof window.syncResearchMotion==='function')window.syncResearchMotion();scrollFX()}
 $('#motion').onclick=()=>{calm=!calm;setMotion()}
 const clamp=x=>Math.min(1,Math.max(0,x))
 let tick=0
@@ -4696,7 +4754,115 @@ window.AlvermoConfetti=(()=>{
   });
  });
 
- // Research editorial cards are always visible for immediate scannability
+ // Commercial Research (#research) one-shot viewport counter & bar animation
+ (function initResearchMetrics(){
+  const resSec=document.getElementById('research');
+  if(!resSec)return;
+  const cards=Array.from(resSec.querySelectorAll('.ex-study[data-res-card]'));
+  const doneCards=new WeakSet();
+  const activeRafs=new Set();
+
+  function formatVal(el,val){
+   const dec=Number(el.dataset.countDecimals||0);
+   const pre=el.dataset.countPrefix||'';
+   const suf=el.dataset.countSuffix||'';
+   const num=dec>0?val.toFixed(dec):String(Math.round(val));
+   return pre+num+suf;
+  }
+
+  function snapCardFinal(card){
+   doneCards.add(card);
+   card.classList.add('is-revealed','is-counted');
+   card.querySelectorAll('[data-count-to]').forEach(el=>{
+    el.textContent=formatVal(el,Number(el.dataset.countTo));
+   });
+   card.querySelectorAll('[data-bar-to]').forEach(bar=>{
+    bar.style.width=bar.dataset.barTo+'%';
+   });
+  }
+
+  function prepCardZero(card){
+   card.querySelectorAll('[data-count-to]').forEach(el=>{
+    el.textContent=formatVal(el,0);
+   });
+   card.querySelectorAll('[data-bar-to]').forEach(bar=>{
+    bar.style.width='0%';
+   });
+  }
+
+  function animateCard(card){
+   if(doneCards.has(card))return;
+   doneCards.add(card);
+   card.classList.add('is-revealed');
+   const reduced=calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if(reduced){snapCardFinal(card);return;}
+   card.classList.add('is-counted');
+   const counters=Array.from(card.querySelectorAll('[data-count-to]')).map(el=>({
+    el,
+    to:Number(el.dataset.countTo)
+   }));
+   const bars=Array.from(card.querySelectorAll('[data-bar-to]')).map(el=>({
+    el,
+    to:Number(el.dataset.barTo)
+   }));
+   const duration=1250;
+   const start=performance.now();
+   function step(now){
+    if(calm){snapCardFinal(card);return;}
+    const p=Math.min(1,(now-start)/duration);
+    const eased=1-Math.pow(1-p,3);
+    counters.forEach(({el,to})=>{el.textContent=formatVal(el,to*eased);});
+    bars.forEach(({el,to})=>{el.style.width=(to*eased).toFixed(2)+'%';});
+    if(p<1){
+     const id=requestAnimationFrame(step);
+     activeRafs.add(id);
+    }else{
+     snapCardFinal(card);
+    }
+   }
+   const id=requestAnimationFrame(step);
+   activeRafs.add(id);
+  }
+
+  window.syncResearchMotion=()=>{
+   if(calm){
+    activeRafs.forEach(id=>cancelAnimationFrame(id));
+    activeRafs.clear();
+    cards.forEach(snapCardFinal);
+   }
+  };
+
+  const tabs=Array.from(resSec.querySelectorAll('.ex-mob-tab[data-res-tab]'));
+  function selectMobileTab(idx){
+   tabs.forEach((t,i)=>t.setAttribute('aria-selected',String(i===idx)));
+   cards.forEach((c,i)=>c.classList.toggle('is-mob-active',i===idx));
+   if(cards[idx])animateCard(cards[idx]);
+  }
+  tabs.forEach((tab,idx)=>{
+   tab.addEventListener('click',()=>selectMobileTab(idx));
+   tab.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();const n=(idx+1)%tabs.length;tabs[n].focus();selectMobileTab(n);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();const n=(idx-1+tabs.length)%tabs.length;tabs[n].focus();selectMobileTab(n);}
+   });
+  });
+
+  const initialReduced=calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(initialReduced||!('IntersectionObserver' in window)){
+   cards.forEach(snapCardFinal);
+   return;
+  }
+
+  cards.forEach(prepCardZero);
+  const ioRes=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     animateCard(entry.target);
+     ioRes.unobserve(entry.target);
+    }
+   });
+  },{threshold:0.22});
+  cards.forEach(c=>ioRes.observe(c));
+ })();
 
  // Motion toggle hook
  window.syncExtrasStoryMotion=()=>{
